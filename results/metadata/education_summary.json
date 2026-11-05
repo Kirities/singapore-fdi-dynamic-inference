@@ -1,0 +1,10 @@
+{
+  "n": 3796,
+  "mean_education": 13.829293993677556,
+  "mean_score": 51.001930990510544,
+  "correlation_score": 0.4760041251584592,
+  "correlation_unemp": -0.009724351536148541,
+  "score_elasticity": 0.34496368050103465,
+  "plug_in_marginal_effect": 0.09353771635974889,
+  "caveat": "Plug-in at arithmetic sample means; not an estimated average marginal effect"
+}

@@ -1,0 +1,29 @@
+variable,transform,deterministic,adf_statistic,adf_pvalue,adf_lags,adf_n,kpss_statistic,kpss_pvalue,kpss_lags,kpss_warning
+fdi_gdp,level,c,-1.518732678,0.5242250393,2,43,0.9562831466,0.01,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+fdi_gdp,level,ct,-6.699826738,6.669665796e-08,0,45,0.06709410977,0.1,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+fdi_gdp,difference,c,-5.411718192,3.200440243e-06,4,40,0.2788546838,0.1,23,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+fdi_gdp,difference,ct,-5.370472481,4.132530519e-05,4,40,0.2761856687,0.01,23,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+log_ratio,level,c,-3.256467087,0.01694013564,0,45,1.076450547,0.01,3,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+log_ratio,level,ct,-6.116532899,1.245803326e-06,4,41,0.03968026958,0.1,2,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+log_ratio,difference,c,-6.245794726,4.579433232e-08,4,40,0.43986873,0.05997037498,40,
+log_ratio,difference,ct,-6.140567222,1.107354533e-06,4,40,0.4888888889,0.01,43,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+log_amount,level,c,-1.72999228,0.4157295452,2,43,1.008189535,0.01,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+log_amount,level,ct,-4.556140035,0.00122005979,0,45,0.1793867465,0.02372997006,2,
+log_amount,difference,c,-5.911089152,2.637840749e-07,4,40,0.3654020333,0.09206808912,25,
+log_amount,difference,ct,-6.172918905,9.445689185e-07,4,40,0.4278668038,0.01,38,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+gdp_growth,level,c,-4.465149018,0.0002272063721,0,45,0.6026819844,0.02239254687,1,
+gdp_growth,level,ct,-4.914550052,0.0002935669449,1,44,0.08178456435,0.1,2,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+gdp_growth,difference,c,-8.411806525,2.094053112e-13,1,43,0.3728919915,0.08883965885,16,
+gdp_growth,difference,ct,-8.438563524,6.945767455e-12,1,43,0.1724917213,0.02792356555,15,
+trade,level,c,-2.680748036,0.07742935781,0,45,0.174204117,0.1,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+trade,level,ct,-2.507354704,0.3242950189,0,45,0.08973242572,0.1,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+trade,difference,c,-6.211941263,5.480739154e-08,0,44,0.1099178061,0.1,1,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+trade,difference,ct,-6.189181361,8.718531123e-07,0,44,0.05339510422,0.1,1,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+inflation,level,c,-3.576722224,0.006221963841,4,41,0.2268538327,0.1,3,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+inflation,level,ct,-3.977821223,0.009453089276,4,41,0.05614345137,0.1,3,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+inflation,difference,c,-4.853118677,4.299276059e-05,4,40,0.2236003731,0.1,20,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+inflation,difference,ct,-4.735739943,0.0006058316111,4,40,0.2102376326,0.01216088777,21,
+log_credit,level,c,-1.562764706,0.5022660842,0,45,0.8833048817,0.01,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+log_credit,level,ct,-3.991176893,0.009050883867,3,42,0.072235802,0.1,4,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+log_credit,difference,c,-6.281696304,3.782716347e-08,0,44,0.08615639272,0.1,2,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+log_credit,difference,ct,-6.237481934,6.867653181e-07,0,44,0.06911351101,0.1,1,The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.

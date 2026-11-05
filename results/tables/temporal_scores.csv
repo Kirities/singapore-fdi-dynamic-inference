@@ -1,0 +1,6 @@
+model,n,rmse,mae
+historical_mean,20,9.77347419,8.87668558
+last_observation,20,7.747693528,6.1055
+ratio_levels,20,6.219272474,5.086429771
+ratio_log_smearing,20,6.320134356,5.029642925
+ratio_trend,20,5.983276146,4.573590029

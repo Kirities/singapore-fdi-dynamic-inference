@@ -1,0 +1,25 @@
+model,term,coefficient,std_error,page
+AR(1) errors,const,-3.226534,6.612218,55
+AR(1) errors,gdp_growth,0.071509,0.029580,55
+AR(1) errors,trade,0.001022,0.003852,55
+AR(1) errors,inflation,-0.003502,0.045219,55
+AR(1) errors,log_credit,2.552230,1.601095,55
+AR(1) errors,ar.L1,0.957794,0.071176,55
+AR(1) errors,sigma2,0.208008,0.050779,55
+AR(2) errors,const,-2.474463,6.505898,56
+AR(2) errors,gdp_growth,0.074788,0.023845,56
+AR(2) errors,trade,0.003815,0.003455,56
+AR(2) errors,inflation,-0.005944,0.041195,56
+AR(2) errors,log_credit,2.176864,1.503603,56
+AR(2) errors,ar.L1,0.567733,0.160136,56
+AR(2) errors,ar.L2,0.415929,0.144215,56
+AR(2) errors,sigma2,0.176122,0.049522,56
+AR(3) errors,const,-3.269163,6.605556,56
+AR(3) errors,gdp_growth,0.074392,0.025801,56
+AR(3) errors,trade,0.004142,0.003442,56
+AR(3) errors,inflation,-0.006203,0.040461,56
+AR(3) errors,log_credit,2.329712,1.509033,56
+AR(3) errors,ar.L1,0.531614,0.168392,56
+AR(3) errors,ar.L2,0.374181,0.187112,56
+AR(3) errors,ar.L3,0.078663,0.181789,56
+AR(3) errors,sigma2,0.175299,0.049198,56

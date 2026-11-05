@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "verification_time_utc": "2026-11-05T07:47:27.247494+00:00",
+  "checks": {
+    "local_markdown_links": 104,
+    "paired_detailed_documents": 7,
+    "figure_pairs": 8,
+    "input_fingerprints": 3,
+    "replication_audit.csv": 19,
+    "ar_replication_audit.csv": 24,
+    "bilingual_key_numbers": 10,
+    "tracked_files": 68
+  },
+  "tests": {
+    "executed": true,
+    "exit_code": 0,
+    "output": ".......                                                                  [100%]\n7 passed in 2.23s"
+  },
+  "failures": [],
+  "scope": "Automated local consistency and numerical checks; not upstream data validation or peer review"
+}

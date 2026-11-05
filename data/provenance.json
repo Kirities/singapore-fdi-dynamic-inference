@@ -1,0 +1,23 @@
+{
+  "source_filename": "Basic Econometrics Assignment.pdf",
+  "source_sha256": "2196eb5884422762aeb6a193b59556ae14924f4e3ce0a8e800c67e3a9d8bafc1",
+  "source_pages": 62,
+  "macro_table_page": 58,
+  "ols_benchmark_pages": [
+    4,
+    6,
+    42,
+    43
+  ],
+  "ar_benchmark_pages": [
+    55,
+    56
+  ],
+  "upstream_macro_source": "World Bank World Development Indicators, as attributed by supplied report",
+  "upstream_vintage": "unresolved",
+  "macro_transformation": "Manual transcription of displayed rounded observations; no interpolation",
+  "education_url": "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CollegeDistance.csv",
+  "education_sha256": "7e41d11d682572b34de068b474c4d3b4e4c1778d5cce49ba73768cb10008abc7",
+  "prepared_date": "2026-11-05",
+  "source_pdf_redistributed": false
+}

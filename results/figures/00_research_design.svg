@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="223.2pt" viewBox="0 0 864 223.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-05T15:32:08.842926</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.2 
+L 864 223.2 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.435236 173.139864 
+L 198.195131 173.139864 
+Q 203.915128 173.139864 203.915128 167.347877 
+L 203.915128 66.712099 
+Q 203.915128 60.920112 198.195131 60.920112 
+L 9.435236 60.920112 
+Q 3.71524 60.920112 3.71524 66.712099 
+L 3.71524 167.347877 
+Q 3.71524 173.139864 9.435236 173.139864 
+z
+" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 223.935116 173.139864 
+L 412.695011 173.139864 
+Q 418.415008 173.139864 418.415008 167.347877 
+L 418.415008 66.712099 
+Q 418.415008 60.920112 412.695011 60.920112 
+L 223.935116 60.920112 
+Q 218.21512 60.920112 218.21512 66.712099 
+L 218.21512 167.347877 
+Q 218.21512 173.139864 223.935116 173.139864 
+z
+" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 438.434996 173.139864 
+L 627.194891 173.139864 
+Q 632.914888 173.139864 632.914888 167.347877 
+L 632.914888 66.712099 
+Q 632.914888 60.920112 627.194891 60.920112 
+L 438.434996 60.920112 
+Q 432.715 60.920112 432.715 66.712099 
+L 432.715 167.347877 
+Q 432.715 173.139864 438.434996 173.139864 
+z
+" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 652.934876 173.139864 
+L 841.694771 173.139864 
+Q 847.414768 173.139864 847.414768 167.347877 
+L 847.414768 66.712099 
+Q 847.414768 60.920112 841.694771 60.920112 
+L 652.934876 60.920112 
+Q 647.21488 60.920112 647.21488 66.712099 
+L 647.21488 167.347877 
+Q 647.21488 173.139864 652.934876 173.139864 
+z
+" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00679e" x="103.815184" y="88.432051" transform="rotate(-0 103.815184 88.432051)">MEASUREMENT</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(53.664402 127.376082)">Frozen observations</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(49.005809 141.407332)">Units and provenance</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 205.91559 117.391987 
+Q 211.063916 117.391987 215.094208 117.391987 
+" style="fill: none; stroke: #626872; stroke-linecap: round"/>
+    <path d="M 211.094208 115.391987 
+L 215.094208 117.391987 
+L 211.094208 119.391987 
+" style="fill: none; stroke: #626872; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00679e" x="318.315064" y="88.432051" transform="rotate(-0 318.315064 88.432051)">REPLICATION</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(265.23147 126.407332)">Reported coefficients</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(280.416626 141.407332)">Rounding audit</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 420.41547 117.391987 
+Q 425.563796 117.391987 429.594088 117.391987 
+" style="fill: none; stroke: #626872; stroke-linecap: round"/>
+    <path d="M 425.594088 115.391987 
+L 429.594088 117.391987 
+L 425.594088 119.391987 
+" style="fill: none; stroke: #626872; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00679e" x="532.814944" y="88.432051" transform="rotate(-0 532.814944 88.432051)">INFERENCE</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(492.367287 127.287801)">OLS · HC3 · HAC</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(481.771975 141.407332)">Residual diagnostics</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 634.91535 117.391987 
+Q 640.063676 117.391987 644.093968 117.391987 
+" style="fill: none; stroke: #626872; stroke-linecap: round"/>
+    <path d="M 640.093968 115.391987 
+L 644.093968 117.391987 
+L 640.093968 119.391987 
+" style="fill: none; stroke: #626872; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00679e" x="747.314824" y="88.432051" transform="rotate(-0 747.314824 88.432051)">STABILITY</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(689.496855 127.376082)">Trend · differences · AR</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(675.252324 141.407332)">Influence and temporal tests</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172b3a" x="432" y="28.340184" transform="rotate(-0 432 28.340184)">Capital inflows, financial depth and the credibility of econometric inference</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #626872" x="432" y="202.0998" transform="rotate(-0 432 202.0998)">Singapore annual study · Education cross-section companion · Reproducible evidence</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa04e9cc8d2">
+   <rect x="3.00024" y="3.00024" width="857.99952" height="217.19952"/>
+  </clipPath>
+ </defs>
+</svg>

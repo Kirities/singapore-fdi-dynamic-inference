@@ -1,0 +1,3 @@
+covariance,f_statistic,pvalue,df_num,df_denom
+OLS,4.129244096,0.01616748827,2,3791
+HC3,4.283385982,0.01386269949,2,3791
