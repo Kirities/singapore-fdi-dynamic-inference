@@ -1,4 +1,4 @@
-# 资本流入与计量推断
+# 新加坡 FDI 的自回归误差建模与 HAC 稳健推断
 
 [English](README.md)
 

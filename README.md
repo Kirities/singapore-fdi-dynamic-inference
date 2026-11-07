@@ -1,4 +1,4 @@
-# Capital Inflows and Econometric Inference
+# Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI
 
 [简体中文](README.zh-CN.md)
 

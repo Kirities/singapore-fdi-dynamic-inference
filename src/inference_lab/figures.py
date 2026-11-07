@@ -121,6 +121,11 @@ def make_figures(root, d, fits, coefficients, scores, stability):
                    title="College distance and educational attainment | n = 3,796")
             export(root, fig, "07_education_sensitivity")
 
+    make_research_design(root)
+
+def make_research_design(root):
+    """Render the project overview independently of the empirical figures."""
+    with plt.rc_context(STYLE):
         fig, ax = plt.subplots(figsize=(12, 3.1), layout="constrained")
         ax.set_xlim(0, 12)
         ax.set_ylim(0, 3)
@@ -137,6 +142,6 @@ def make_figures(root, d, fits, coefficients, scores, stability):
             ax.text(left+1.35, 1.23, body, ha="center", va="center", fontsize=10, linespacing=1.5)
             if i < 3:
                 ax.annotate("", xy=(left+2.95, 1.42), xytext=(left+2.75, 1.42), arrowprops=dict(arrowstyle="->", color=GREY))
-        ax.text(6, 2.65, "Capital inflows, financial depth and the credibility of econometric inference", ha="center", fontsize=15, weight="bold")
+        ax.text(6, 2.65, "Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI", ha="center", fontsize=14.5, weight="bold")
         ax.text(6, .25, "Singapore annual study · Education cross-section companion · Reproducible evidence", ha="center", color=GREY, fontsize=10)
         export(root, fig, "00_research_design")

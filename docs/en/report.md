@@ -1,4 +1,4 @@
-# Capital Inflows, Financial Depth and Specification Sensitivity
+# Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI
 
 [简体中文](../zh-CN/report.md) · [Repository overview](../../README.md)
 

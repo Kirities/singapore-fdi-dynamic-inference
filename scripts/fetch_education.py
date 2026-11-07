@@ -10,7 +10,7 @@ URL = "https://vincentarelbundock.github.io/Rdatasets/csv/AER/CollegeDistance.cs
 def main():
     destination = ROOT / ".private" / "CollegeDistance.csv"
     destination.parent.mkdir(exist_ok=True)
-    req = urllib.request.Request(URL, headers={"User-Agent": "econometric-inference-lab/1.0"})
+    req = urllib.request.Request(URL, headers={"User-Agent": "singapore-fdi-dynamic-inference/1.0"})
     with urllib.request.urlopen(req, timeout=45) as response:
         payload = response.read()
     destination.write_bytes(payload)

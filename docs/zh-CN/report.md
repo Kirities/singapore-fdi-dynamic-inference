@@ -1,4 +1,4 @@
-# 资本流入、金融深化与模型设定敏感性
+# 新加坡 FDI 的自回归误差建模与 HAC 稳健推断
 
 [English](../en/report.md) · [项目概览](../../README.zh-CN.md)
 

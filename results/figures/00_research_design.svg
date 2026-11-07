@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-05T15:32:08.842926</dc:date>
+    <dc:date>2026-11-07T11:45:50.518923</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 3.71524 60.920112 3.71524 66.712099
 L 3.71524 167.347877 
 Q 3.71524 173.139864 9.435236 173.139864 
 z
-" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+" clip-path="url(#pc0522c7694)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 223.935116 173.139864 
@@ -53,7 +53,7 @@ Q 218.21512 60.920112 218.21512 66.712099
 L 218.21512 167.347877 
 Q 218.21512 173.139864 223.935116 173.139864 
 z
-" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+" clip-path="url(#pc0522c7694)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 438.434996 173.139864 
@@ -66,7 +66,7 @@ Q 432.715 60.920112 432.715 66.712099
 L 432.715 167.347877 
 Q 432.715 173.139864 438.434996 173.139864 
 z
-" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+" clip-path="url(#pc0522c7694)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 652.934876 173.139864 
@@ -79,7 +79,7 @@ Q 647.21488 60.920112 647.21488 66.712099
 L 647.21488 167.347877 
 Q 647.21488 173.139864 652.934876 173.139864 
 z
-" clip-path="url(#pa04e9cc8d2)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
+" clip-path="url(#pc0522c7694)" style="fill: #edf4f8; stroke: #c4d6e2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00679e" x="103.815184" y="88.432051" transform="rotate(-0 103.815184 88.432051)">MEASUREMENT</text>
@@ -137,7 +137,7 @@ L 640.093968 119.391987
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #172b3a" transform="translate(675.252324 141.407332)">Influence and temporal tests</text>
    </g>
    <g id="text_9">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172b3a" x="432" y="28.340184" transform="rotate(-0 432 28.340184)">Capital inflows, financial depth and the credibility of econometric inference</text>
+    <text style="font-weight: 700; font-size: 14.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172b3a" x="432" y="28.340184" transform="rotate(-0 432 28.340184)">Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI</text>
    </g>
    <g id="text_10">
     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #626872" x="432" y="202.0998" transform="rotate(-0 432 202.0998)">Singapore annual study · Education cross-section companion · Reproducible evidence</text>
@@ -145,7 +145,7 @@ L 640.093968 119.391987
   </g>
  </g>
  <defs>
-  <clipPath id="pa04e9cc8d2">
+  <clipPath id="pc0522c7694">
    <rect x="3.00024" y="3.00024" width="857.99952" height="217.19952"/>
   </clipPath>
  </defs>
