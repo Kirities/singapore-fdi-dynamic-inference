@@ -1,5 +1,5 @@
 {
-  "analysis_version": "1.0.0",
+  "analysis_version": "1.1.0",
   "python": "3.14.7",
   "dependencies": {
     "numpy": "2.5.4",
@@ -18,7 +18,7 @@
   "replication_tolerance": 0.0001,
   "ar_replication_terms": 24,
   "ar_numerical_tolerance": 0.002,
-  "temporal_validation": "Conditional predictions with current-year covariates; not ex-ante forecasts",
+  "temporal_validation": "Conditional predictions with current-year inputs and a separate lagged-input credit comparison, 2001-2020",
   "specifications": "Exploratory extensions chosen after reviewing source findings; not preregistered",
   "education_input_sha256": "7e41d11d682572b34de068b474c4d3b4e4c1778d5cce49ba73768cb10008abc7"
 }

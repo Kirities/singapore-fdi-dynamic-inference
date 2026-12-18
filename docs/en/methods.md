@@ -90,3 +90,17 @@ This global correction is appropriate as a practical retransformation rule, but 
 The OLS audit uses an absolute 0.0001 tolerance on each coefficient and standard error. The AR audit uses 0.002 to allow different finite numerical optima on the rounded source data. These are declared engineering tolerances, not statistical significance thresholds. Both underlying discrepancies are saved, so passing a tolerance never hides the numerical differences.
 
 The empirical tests additionally verify source means, fail-closed ingestion, finite-sample HAC algebra, temporal ordering and AR convergence/stationarity. They establish consistency of the implemented calculations with recorded inputs and conventions. They do not constitute independent upstream-data validation, human peer review or proof of causal assumptions.
+
+## Partial credit variation and nested predictions
+
+Let $M$ residualise against an intercept, growth, trade and inflation. Write $x=Mc$, $z=Mt$, $r=My$, $a=z(z'x)/(z'z)$ and $b=x-a$. Orthogonality gives
+
+$$
+\hat\beta_c=\frac{x'r}{x'x}
+=\sum_{h\in\{a,b\}}\frac{h'h}{x'x}\frac{h'r}{h'h},
+\qquad \hat\beta_{c,\mathrm{trend}}=\frac{b'r}{b'b}.
+$$
+
+The second equality for the adjusted model follows because $b$ is orthogonal to all controls including time. The projection slope is a ratio along a single time direction. Its weighted contribution is an accounting identity, with no separate inference on a time effect.
+
+For target year $t$, fit both nested equations on 1976 through $t-1$. Predictors are $1,t,y_{t-1},g_{t-j},o_{t-j},\pi_{t-j}$ with $c_{t-j}$ added to the extended equation. The index $j$ equals one for prior inputs and zero for conditional inputs. Report cumulative gains $\sum_{s=2001}^{t}(e_{R,s}^2-e_{E,s}^2)$ with errors defined as actual minus predicted. Positive values favour the extended model. These are raw forecast losses including estimation cost. Dependence, nesting and only 20 targets limit formal comparisons.

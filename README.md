@@ -8,6 +8,8 @@ Adding a linear time trend cuts the estimated association between credit depth a
 
 Trade openness is sensitive to how uncertainty is estimated. The coefficient stays at 0.0483, while the p-value ranges from 0.0371 with conventional standard errors to 0.1698 with HC3 and 0.0772 with HAC(2). GDP growth shows a positive association with FDI intensity under all three approaches.
 
+After adjustment for growth, openness and inflation, linear time accounts for **77.08%** of remaining credit variation. Adding lagged credit to a model with lagged FDI, a trend and lagged controls increases prediction RMSE from **6.34 to 6.49** percentage points in 2001–2020.
+
 ## Baseline estimates and inference
 
 For the baseline FDI/GDP model, all regressors are measured in percentage points:

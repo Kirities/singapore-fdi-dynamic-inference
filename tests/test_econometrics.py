@@ -64,3 +64,22 @@ def test_stored_replication_and_ar_convergence():
     fit = pd.read_csv(ROOT / "results/tables/ar_error_comparison.csv")
     assert fit.converged.all()
     assert (fit.min_ar_root > 1).all()
+def test_credit_partition_recovers_both_slopes():
+    from inference_lab.models import credit_partition
+    d = load_macro(ROOT / "data/source/singapore_1975_2020.csv")
+    parts = credit_partition(d)
+    assert parts.weight.sum() == pytest.approx(1)
+    assert parts.contribution.sum() == pytest.approx(fit_ols(d, "fdi_gdp", MACRO_X).params.private_credit)
+    adjusted = fit_ols(d, "fdi_gdp", MACRO_X + ["trend"])
+    assert parts.slope.iloc[1] == pytest.approx(adjusted.params.private_credit)
+
+
+def test_lagged_information_excludes_target_row():
+    from inference_lab.models import lagged_credit_validation
+    d = load_macro(ROOT / "data/source/singapore_1975_2020.csv")
+    base = lagged_credit_validation(d)
+    assert len(base) == 40 and base.year.min() == 2001
+    d.loc[d.year.eq(2020), MACRO_X + ["fdi_gdp"]] += 500
+    changed = lagged_credit_validation(d)
+    for col in ["extended", "restricted"]:
+        np.testing.assert_allclose(base[col][:20], changed[col][:20])

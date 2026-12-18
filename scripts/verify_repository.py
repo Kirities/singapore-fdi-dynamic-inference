@@ -46,8 +46,8 @@ def main():
     for p in figures:
         if not p.with_suffix(".svg").exists():
             failures.append(f"Missing SVG pair for {p.name}")
-    if len(figures) != 8:
-        failures.append("Expected eight delivered figures")
+    if len(figures) != 9:
+        failures.append("Expected nine delivered figures")
     checks["figure_pairs"] = len(figures)
     run = json.loads((ROOT / "results/metadata/run.json").read_text(encoding="utf-8"))
     for name, expected in run["input_sha256"].items():
@@ -61,6 +61,18 @@ def main():
         if len(rows) != count or not all(r[column] == "True" for r in rows):
             failures.append(f"Failed numerical audit: {filename}")
         checks[filename] = len(rows)
+    with (ROOT / "results/tables/credit_predictions.csv").open(encoding="utf8") as f:
+        predictions = list(csv.DictReader(f))
+    keys = {(r["timing"], int(r["year"])) for r in predictions}
+    expected_keys = {(t, y) for t in ("current", "lagged") for y in range(2001, 2021)}
+    if keys != expected_keys or len(predictions) != len(expected_keys):
+        failures.append("Incomplete credit evaluation panel")
+    for row in predictions:
+        a, b = (float(row["actual"]) - float(row[k]) for k in ("restricted", "extended"))
+        if not (abs(a*a - b*b - float(row["squared_gain"])) < 1e-5 and
+                abs(abs(a) - abs(b) - float(row["absolute_gain"])) < 1e-6):
+            failures.append(f"Credit loss mismatch in {row['year']} ({row['timing']})")
+    checks["credit_evaluations"] = len(predictions)
     for number in ["0.689946", "0.0772", "0.1698", "7.6898", "1.9699", "0.0790", "0.7361", "0.0194", "5.9833", "0.032586"]:
         for language in ["en", "zh-CN"]:
             combined = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "docs" / language).glob("*.md"))

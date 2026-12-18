@@ -17,7 +17,8 @@ import statsmodels.api as sm
 sys.path.insert(0, str(ROOT / "src"))
 from inference_lab.models import (MACRO_X, LOG_X, load_macro, fit_ols, coefficient_rows,
     diagnostics, stationarity, fit_ar_errors, temporal_validation)
-from inference_lab.figures import make_figures
+from inference_lab.figures import make_figures, credit_figure
+from inference_lab.models import credit_partition, lagged_credit_validation
 
 def save(frame, name):
     pd.DataFrame(frame).to_csv(ROOT / "results" / "tables" / name, index=False, float_format="%.10g")
@@ -123,6 +124,11 @@ def main():
     predictions, scores = temporal_validation(d)
     save(predictions, "temporal_predictions.csv")
     save(scores, "temporal_scores.csv")
+    parts = credit_partition(d)
+    comparison = lagged_credit_validation(d)
+    save(parts, "credit_partition.csv")
+    save(comparison, "credit_predictions.csv")
+    credit_figure(ROOT, parts, comparison)
     education_summary = None
     if args.education:
         edu_rows, education_summary = education(args.education)
@@ -137,7 +143,7 @@ def main():
     replication["se_absolute_error"] = (replication.std_error_reported-replication.std_error_computed).abs()
     replication["within_rounding_tolerance"] = ((replication.coefficient_absolute_error < 1e-4) & (replication.se_absolute_error < 1e-4))
     save(replication, "replication_audit.csv")
-    if not replication.within_rounding_tolerance.all():
+    if len(replication) != (19 if args.education else 10) or not replication.within_rounding_tolerance.all():
         raise RuntimeError("Source replication did not meet declared tolerance")
     fitted = pd.DataFrame({"year": d.year, "ratio_actual": d.fdi_gdp, "ratio_fitted": fits["ratio"].fittedvalues,
                            "ratio_residual": fits["ratio"].resid, "log_actual": d.log_amount,
@@ -147,12 +153,12 @@ def main():
     tracked_inputs = [ROOT / "data/source" / name for name in
                       ["singapore_1975_2020.csv", "reported_coefficients.csv", "reported_ar_coefficients.csv"]]
     hashes = {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in tracked_inputs}
-    metadata = dict(analysis_version="1.0.0", python=platform.python_version(),
+    metadata = dict(analysis_version="1.1.0", python=platform.python_version(),
                     dependencies={p: importlib.metadata.version(p) for p in ["numpy", "pandas", "scipy", "statsmodels", "matplotlib"]},
                     input_sha256=hashes, education_executed=bool(args.education),
                     replication_terms=len(replication), replication_tolerance=0.0001,
                     ar_replication_terms=len(ar_audit), ar_numerical_tolerance=0.002,
-                    temporal_validation="Conditional predictions with current-year covariates; not ex-ante forecasts",
+                    temporal_validation="Conditional predictions with current-year inputs and a separate lagged-input credit comparison, 2001-2020",
                     specifications="Exploratory extensions chosen after reviewing source findings; not preregistered")
     if args.education:
         metadata["education_input_sha256"] = hashlib.sha256(args.education.read_bytes()).hexdigest()

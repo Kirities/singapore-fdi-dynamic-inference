@@ -7,7 +7,7 @@ from statsmodels.graphics.tsaplots import plot_acf
 import numpy as np
 
 BLUE, ORANGE, GREEN, GREY = "#00679e", "#b95000", "#00735c", "#626872"
-STYLE = {"font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 12,
+STYLE = {"svg.hashsalt": "singapore-fdi", "font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 12,
          "axes.labelsize": 10, "axes.spines.top": False, "axes.spines.right": False,
          "axes.edgecolor": "#c6ccd2", "axes.labelcolor": "#273746", "text.color": "#172b3a",
          "xtick.color": "#425466", "ytick.color": "#425466", "svg.fonttype": "none",
@@ -15,7 +15,10 @@ STYLE = {"font.family": "DejaVu Sans", "font.size": 10, "axes.titlesize": 12,
 
 def export(root, fig, name):
     fig.savefig(root / "results/figures" / (name + ".png"), dpi=180)
-    fig.savefig(root / "results/figures" / (name + ".svg"))
+    path = root / "results/figures" / (name + ".svg")
+    fig.savefig(path, metadata={"Date": None})
+    lines = path.read_text(encoding="utf8").splitlines()
+    path.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf8", newline="\n")
     plt.close(fig)
 
 def make_figures(root, d, fits, coefficients, scores, stability):
@@ -145,3 +148,25 @@ def make_research_design(root):
         ax.text(6, 2.65, "Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI", ha="center", fontsize=14.5, weight="bold")
         ax.text(6, .25, "Singapore annual study · Education cross-section companion · Reproducible evidence", ha="center", color=GREY, fontsize=10)
         export(root, fig, "00_research_design")
+def credit_figure(root, partition, predictions):
+    with plt.rc_context(STYLE):
+        fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.3), layout="constrained")
+        left.set_title("A   Contributions to the baseline credit slope", loc="left")
+        left.barh(["Time projection", "Remainder"], partition.contribution * 10,
+                  color=[BLUE, GREEN], height=.5)
+        for i, value in enumerate(partition.contribution * 10):
+            left.text(value+.04, i, f"{value:.2f}", va="center")
+        left.set(xlim=(0, 3.5), xlabel="FDI/GDP points per 10 credit/GDP points")
+        left.invert_yaxis()
+        right.set_title("B   Does credit reduce prediction error?", loc="left")
+        right.axhline(0, color=GREY, lw=.8)
+        for timing, series in predictions.groupby("timing"):
+            current = timing == "current"
+            right.plot(series.year, series.squared_gain.cumsum(),
+                       "o-" if current else "s--", ms=3, color=BLUE if current else ORANGE,
+                       label="Current inputs" if current else "Lagged inputs")
+        right.legend(frameon=False)
+        right.set(xticks=[2001, 2005, 2010, 2015, 2020], xlabel="Target year",
+                  ylabel="Cumulative reduction in squared error (pp²)")
+        right.grid(axis="y", alpha=.2)
+        export(root, fig, "08_credit_information")

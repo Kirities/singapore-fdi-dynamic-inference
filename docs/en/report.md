@@ -8,13 +8,15 @@ Across 46 annual observations for Singapore (1975–2020), a 10 percentage point
 
 Trade openness is sensitive to how uncertainty is estimated. The coefficient stays at 0.0483, while the p-value ranges from 0.0371 with conventional standard errors to 0.1698 with HC3 and 0.0772 with HAC(2). GDP growth shows a positive association with FDI intensity under all three approaches.
 
+A partial regression decomposition attributes 77.08% of residual credit variation to linear time after adjustment for growth, trade and inflation. Does credit still improve predictions beyond these controls, time and lagged FDI? In 2001–2020, using prior-year inputs, adding credit raises RMSE from 6.336 to 6.495 percentage points. The additional loss in 2008 alone exceeds the net deterioration over all 20 years.
+
 ## 1. Common trends and annual variation
 
 Credit and FDI can both rise as an economy develops. Including a linear time trend shifts the comparison toward years in which credit and FDI deviate from their respective long-run paths.
 
 FDI is a balance-of-payments measure encompassing investment relationships rather than a direct measure of newly installed productive capital. The World Bank indicator includes equity investment, reinvested earnings and other capital components. A ratio to GDP describes investment intensity; a current-dollar amount describes nominal scale. These are distinct outcomes, and neither alone measures the welfare consequences of capital inflows. [World Bank FDI metadata](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BX.KLT.DINV.WD.GD.ZS)
 
-The eclectic framework motivates considering host-economy location characteristics, but an aggregate regression does not estimate the ownership, location and internalisation mechanisms separately. Dunning's framework therefore provides conceptual context rather than an identification strategy. Similarly, Walsh and Yu's sectoral analysis cautions against assuming that aggregate determinants operate identically across investment types; this study cannot recover those sectoral mechanisms from a single aggregate series. [Dunning, 1988](https://doi.org/10.1057/palgrave.jibs.8490372); [Walsh and Yu, 2010](https://doi.org/10.5089/9781455202218.001)
+Financial depth may influence location choices through access to finance, while incoming investment can itself increase demand for domestic credit. The location component of the eclectic framework motivates the first channel. Sectoral differences in financing needs make the aggregate coefficient sensitive to investment composition. [Dunning, 1988](https://doi.org/10.1057/palgrave.jibs.8490372) [Walsh and Yu, 2010](https://doi.org/10.5089/9781455202218.001)
 
 The analysis first holds the regression equation fixed to compare confidence intervals across covariance estimators. It then examines how trends, first differences and autoregressive errors change the estimated credit association.
 
@@ -28,7 +30,7 @@ The mean FDI/GDP ratio is 14.3211%, mean trade/GDP is 347.9213%, mean GDP growth
 
 The nominal amount ranges from USD 230.69 million to USD 106,174.19 million. Its logarithm is taken after measuring the amount in millions. Converting to dollars adds a constant to the logged dependent variable and changes the intercept; it leaves slope estimates and residuals unchanged. Changing from nominal amounts to GDP-normalised intensity is substantively different and can change every slope.
 
-Both FDI/GDP and credit/GDP share a denominator, as does trade/GDP. Their associations can therefore combine numerator relationships with common-denominator movements. The dataset contains no independent instrument or natural experiment to separate these mechanisms. An implied GDP series constructed algebraically from the dependent variable would not resolve the identification problem and is not introduced as an allegedly independent control.
+FDI, trade and credit all enter as ratios to GDP. A fall in GDP can raise all three ratios even with unchanged numerators. Distinguishing this mechanical covariance from financing effects requires independent variation in credit supply.
 
 ## 3. Empirical design
 
@@ -50,11 +52,11 @@ Mean-function extensions add a linear time trend to both baseline models, fit lo
 
 ADF and KPSS screens use both intercept-only and intercept-plus-trend deterministic terms. ADF selects among zero to four augmentation lags by AIC; KPSS uses its automatic truncation rule. The tests have different null hypotheses and limited sample information. No cointegration or long-run structural relationship is declared. The diagnostic suite also includes BP, Koenker-BP, White, BG(2), RESET and residual CUSUM. Complete results, including unfavourable diagnostics, are retained.
 
-All extensions were developed after examining the source report and are exploratory. They are complementary stress tests, not independent replications that justify multiplying confidence in a result.
+The specification comparisons are exploratory and use a common historical sample.
 
 ## 4. Replication and baseline inference
 
-The reconstructed macro observations reproduce all ten baseline coefficients and their standard errors within an absolute tolerance of 0.0001. The education companion reproduces nine additional coefficients. Across the combined 19-term OLS audit, the largest coefficient and standard-error discrepancies are below 0.00001. This verifies numerical agreement with the reported tables at their published precision; it does not independently validate the source's upstream data collection.
+The [replication audit](../../results/tables/replication_audit.csv) matches ten macro and nine education coefficients and their standard errors to within 0.00001, against a tolerance of 0.0001.
 
 | Baseline ratio-model regressor | Estimate | Conventional p | HAC(2) 95% interval | HAC(2) p |
 |---|---:|---:|---:|---:|
@@ -67,7 +69,7 @@ The GDP growth coefficient implies that one additional percentage point of growt
 
 The trade result illustrates the difference between estimation and inference. The coefficient remains 0.048337 under every covariance estimator, but its p-value changes to 0.1698 under HC3 and 0.0772 under HAC(2). HAC lags 1 and 4 give p-values of 0.1094 and 0.0553. There is no stable 5% rejection across these reasonable conventions. The appropriate interpretation is a positive estimated association with specification-dependent precision, rather than an invariant determinant.
 
-The baseline nominal log model has R² = 0.8560, compared with 0.6450 for the ratio model. These numbers do not rank the models: their residual sums of squares are computed for different outcomes and different total variation. Direct AIC comparison across these two unaligned response definitions would also be inappropriate. Comparable conditional predictions for a shared FDI/GDP outcome are used below instead.
+The nominal log and ratio models explain 85.60% and 64.50% of variation in their respective outcomes. Because the response scales differ, Section 7 evaluates competing predictions on a common FDI/GDP scale.
 
 ## 5. Time trends and financial-depth interpretation
 
@@ -75,7 +77,7 @@ The financial-depth result is strongly sensitive to the source of variation. In 
 
 ![The log-credit association falls after inclusion of a linear time trend; intervals use HAC(2)](../../results/figures/04_trend_sensitivity.png)
 
-These changes are compatible with common long-horizon expansion explaining part of the baseline association. They do not establish that the remaining coefficient is a structural effect or that the trend is the uniquely correct adjustment. A deterministic trend can absorb omitted structural change and can be correlated with the variables of interest. The maximum nonconstant VIF rises from approximately 1.66 in the baseline ratio specification to 7.24 with a trend. This is a substantive loss of independent variation, not a reason to suppress the sensitivity analysis.
+The price of removing common expansion is a loss of independent credit variation. The maximum variance inflation factor among regressors rises from 1.66 to 7.24. Section 7.1 quantifies how much of the original association lies along this time direction.
 
 Stationarity screens reinforce the need for a qualified interpretation. For FDI/GDP, intercept-only ADF has p = 0.5242 and KPSS rejects level stationarity at its lower tabulation boundary. With a trend, ADF has p < 0.0001 while KPSS does not reject trend stationarity at the upper boundary. Log credit shows a similar dependence on the deterministic specification. For nominal log FDI, the trend ADF rejects a unit root but trend KPSS also rejects stationarity (p = 0.0237). These mixed results are inconsistent with assigning one integration order mechanically to every series. [ADF documentation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html); [KPSS documentation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html)
 
@@ -83,7 +85,7 @@ The differenced ratio specification preserves a positive growth-change coefficie
 
 ## 6. Residual dependence and autoregressive errors
 
-The baseline ratio model has Durbin–Watson = 1.7491 and BG(2) LM p = 0.7511. The nominal log model has Durbin–Watson = 0.7361 and BG(2) LM p = 0.000114. Its RESET p = 0.0377 and CUSUM p = 0.0285 additionally suggest mean-function or parameter-stability concerns under their maintained assumptions. The value 1.932239 appearing in the source's nominal-model discussion is inconsistent with its own baseline output and is not carried forward.
+Serial dependence differs sharply across outcomes. The ratio model has Durbin–Watson = 1.7491 and BG(2) LM p = 0.7511. For nominal log inflows, Durbin–Watson falls to 0.7361 and BG(2) LM p = 0.000114. RESET (p = 0.0377) and CUSUM (p = 0.0285) also point to possible misspecification and parameter instability.
 
 ![Residual paths and autocorrelations show substantial persistence in the nominal log specification](../../results/figures/03_residual_dependence.png)
 
@@ -95,7 +97,7 @@ The baseline ratio model has Durbin–Watson = 1.7491 and BG(2) LM p = 0.7511. T
 
 All three optimisations converge. AR(2) achieves the smallest AIC within this candidate set. Its total AIC divided by 46 is approximately 1.52037, aligning with the source's per-observation convention. The 24-parameter AR audit reproduces the source within the declared 0.002 tolerance for numerical MLE differences.
 
-The AR(2) log-credit coefficient is approximately 2.1767 with standard error 1.5035. The source's remedial table itself reports a log-credit p-value of 0.1559; its final prose nevertheless repeats stronger baseline conclusions. Dynamic correction therefore changes substantive interpretation as well as residual dependence.
+Under AR(2) errors the log-credit coefficient falls to 2.1767 with a standard error of 1.5035. Modelling persistence changes both the estimated elasticity and its precision.
 
 The smallest AR root is very close to the unit circle, and the estimated AR coefficients sum to about 0.9837. The process is constrained stationary but highly persistent. Moreover, the lag-10 innovation test still rejects at 5% after the AR-order degrees-of-freedom adjustment. An AR(2) model can be preferable within a restricted likelihood comparison and still remain inadequate at longer horizons. Failure to reject at one lag is not proof that all serial correlation has been eliminated. [State-space regression with ARMA errors](https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html)
 
@@ -115,9 +117,32 @@ Temporal evaluation begins with 26 training years, 1975–2000, then predicts ea
 | Ratio OLS with trend | 5.9833 | 4.5736 |
 | Log ratio with smearing | 6.3201 | 5.0296 |
 
-Errors are in FDI/GDP percentage points. The trend model performs best within these five rules on this evaluation period, but 20 dependent annual errors provide limited information about performance differences. The models and comparison set were selected after examining the study; the exercise is not an untouched external test. It does not resolve endogeneity, assess real-time data revisions or establish superiority for another period.
+The trend model yields the lowest RMSE and MAE among the five rules, measured in FDI/GDP percentage points. With only 20 dependent errors, the ranking may be sensitive to individual years.
 
 ![RMSE and MAE for the five temporally ordered conditional prediction rules](../../results/figures/06_temporal_validation.png)
+
+### 7.1 Which component of credit carries the association?
+
+The [partial regression decomposition](../../results/tables/credit_partition.csv) first removes growth, openness, inflation and an intercept from credit, FDI intensity and calendar time. Projecting residual credit on residual time partitions the available variation into two orthogonal components. The time projection carries 77.08% of the variation and a slope of 0.3704. The remainder carries 22.92% with a slope of 0.0790. Weighting each slope by its share of variation yields 2.855 and 0.181 FDI/GDP points per ten credit points, respectively.
+
+This distinction resolves an apparent discrepancy. The time projection contributes 94.04% of the baseline slope, yet adding a trend reduces the slope by only 74%. The adjusted regression gives the residual component full weight. Its independent variation is limited, consistent with the wider interval in Section 5. Both components describe covariance within this sample. A trend can also absorb gradual economic mechanisms that would be relevant to a structural question.
+
+### 7.2 Does credit add predictive information?
+
+The five preceding rules compare complete specifications. To isolate credit, a second comparison always includes an intercept, linear time, previous FDI intensity, growth, trade and inflation. Within each pair only credit is added. The lagged comparison uses prior-year macro inputs. The conditional comparison uses current inputs, retaining lagged FDI. Both start with 25 complete training rows after constructing lags.
+
+| Input timing | Credit | RMSE | MAE |
+|---|---|---:|---:|
+| Previous year | Excluded | 6.336 | 5.040 |
+| Previous year | Included | 6.495 | 5.125 |
+| Current year | Excluded | 6.268 | 5.032 |
+| Current year | Included | 6.258 | 4.900 |
+
+![Time projection dominates the baseline association. Cumulative prediction gains depend on timing and individual years.](../../results/figures/08_credit_information.png)
+
+Credit reduces absolute error in 11 of 20 years under each timing convention. Yet in 2008 the lagged model predicts 19.18 without credit and 20.87 with credit, against 7.02 observed. That single year's incremental squared loss of 44.02 exceeds the full-period deterioration of 40.72. The remaining 19 errors together favour credit by 3.30 squared points. This arithmetic holds fitted paths fixed and retains 2008 in subsequent training samples. The [annual record](../../results/tables/credit_predictions.csv) shows why counting wins alone obscures the severity of misses.
+
+The near tie in current-input RMSE and the concentration of lagged losses weaken the case for a stable incremental signal. Even lagged inputs come from the final transcription, so publication delays and historical revisions remain outside this experiment.
 
 ## 8. Companion evidence and limits of interpretation
 
@@ -125,8 +150,10 @@ The [education companion](education.md) uses the 3,796 non-West observations mat
 
 The strongest remaining limitations concern identification and measurement. Contemporaneous growth, financial development and investment can be jointly determined. Omitted institutional, sectoral, exchange-rate and global-cycle variables may affect the estimates. The nominal outcome mixes economic scale with price and valuation changes. Common denominators may create co-movement in ratio regressions. Small annual samples constrain time-series testing and flexible dynamic modelling. Education observations may share unobserved school or geographic shocks that HC3 alone cannot address.
 
-More informative future work would begin with an independently versioned macro dataset, sectoral investment detail and a pre-specified temporal evaluation design. Real-time forecasting would additionally require lagged or forecast covariates available at each forecast origin. A causal policy study would require a credible source of external variation, rather than additional diagnostics alone. Cointegration, ARDL or panel extensions remain possible research directions; they are not reported as completed in this project.
+A prospective test would freeze each annual data vintage, specify the forecast origin before release and record which covariates were available. Sector-level inflows would help distinguish composition shifts from changes within industries.
 
 ## 9. Conclusion
 
-GDP growth remains positively associated with FDI intensity across several specifications. The choice of standard errors changes inference about trade openness, while the treatment of common trends changes the magnitude of the credit association. Across 20 expanding windows in 2001–2020, adding the trend reduced root mean squared error from 6.22 to 5.98 percentage points. Each prediction used realised economic conditions for the target year, so the comparison measures performance conditional on those inputs.
+The large credit coefficient primarily reflects the shared trajectory of financial depth and FDI intensity. The time projection contributes 94.04% of the baseline slope. Once time enters directly, a ten-point difference in credit corresponds to 0.79 points of FDI intensity, with a HAC(2) interval spanning zero.
+
+A trend improves conditional RMSE from 6.22 to 5.98 points. Credit itself offers little additional accuracy once the trend and lagged FDI are present. With prior-year inputs it improves 11 individual predictions, yet the miss in 2008 outweighs the combined gains in the other 19 years. The distinction between explaining long-run expansion and anticipating annual fluctuations is central to interpreting financial depth.

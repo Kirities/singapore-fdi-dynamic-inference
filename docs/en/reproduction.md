@@ -54,7 +54,7 @@ The script overwrites generated tables and figures. A macro-only run omits educa
 | `results/metadata/run.json` | Versions, input hashes, execution scope and numerical tolerances |
 | `results/metadata/education_summary.json` | Education means, correlations, elasticity and plug-in derivative |
 
-CSV tables are under `results/tables/`. Figures 00–07 are under `results/figures/`, with PNG previews and editable-text SVG exports. Their underlying values are the committed macro observations and these result tables. No AI-generated illustration is used as empirical evidence.
+CSV tables are under `results/tables/`. Figures 00–08 are under `results/figures/`, with PNG previews and editable-text SVG exports. Their underlying values are the committed macro observations and these result tables. No AI-generated illustration is used as empirical evidence.
 
 ## Figure interpretation
 
@@ -65,3 +65,5 @@ CSV tables are under `results/tables/`. Figures 00–07 are under `results/figur
 The seven pytest cases cover source means/regression replication, an independently constructed HAC sandwich, three malformed input cases, temporal leakage and stored AR convergence/replication. `verify_repository.py` additionally checks local document targets, paired language documents, input fingerprints, figure pairs, stored numerical audits and protected-path exclusions. Its report is automatic consistency evidence, not independent validation of the historical data or a peer-review decision.
 
 The live execution result is recorded in `results/metadata/validation.json`. Re-running the verifier replaces that record with the status of the current checkout. To inspect modifications after reproduction, use `git diff` in this repository only.
+
+`credit_partition.csv` contains partial variance weights, slopes and contributions. `credit_predictions.csv` contains two rows per target, with predictions excluding and including credit and the reductions in squared and absolute loss. Figure 08 uses both tables.

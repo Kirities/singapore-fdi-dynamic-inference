@@ -156,3 +156,36 @@ def temporal_validation(d, minimum_train=26):
         rmse=("error", lambda x: float(np.sqrt(np.mean(x ** 2)))),
         mae=("error", lambda x: float(np.mean(np.abs(x))))).reset_index()
     return predictions, scores
+
+
+def credit_partition(d):
+    """Orthogonally partition partial credit variation along residual time."""
+    controls = MACRO_X[:-1]
+    x, y, t = [fit_ols(d, key, controls).resid for key in
+               ("private_credit", "fdi_gdp", "trend")]
+    projection = t * ((t @ x) / (t @ t))
+    rows = []
+    for component, z in [("time", projection), ("remaining", x - projection)]:
+        rows.append(dict(component=component, weight=(z @ z)/(x @ x),
+                         slope=(z @ y)/(z @ z), contribution=(z @ y)/(x @ x)))
+    return pd.DataFrame(rows)
+
+
+def lagged_credit_validation(d, minimum_train=25):
+    """Evaluate the incremental predictive content of credit at two information sets."""
+    lag = d[["fdi_gdp", *MACRO_X]].shift().add_prefix("lag_")
+    frame = d.join(lag).iloc[1:]
+    rows = []
+    for timing in ["lagged", "current"]:
+        prefix = "lag_" if timing == "lagged" else ""
+        controls = ["trend", "lag_fdi_gdp", *[prefix + x for x in MACRO_X[:-1]]]
+        for i in range(minimum_train, len(frame)):
+            target = frame.iloc[i]
+            row = dict(timing=timing, year=int(target.year), actual=target.fdi_gdp)
+            for label, columns in [("restricted", controls),
+                                   ("extended", controls + [prefix + "private_credit"])]:
+                fit = fit_ols(frame.iloc[:i], "fdi_gdp", columns)
+                row[label] = fit.params.const + target[columns] @ fit.params[columns]
+            a, b = (target.fdi_gdp - row[k] for k in ["restricted", "extended"])
+            rows.append(dict(**row, squared_gain=a*a-b*b, absolute_gain=abs(a)-abs(b)))
+    return pd.DataFrame(rows)

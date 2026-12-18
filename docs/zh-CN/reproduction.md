@@ -54,7 +54,7 @@ python scripts/verify_repository.py --run-tests
 | `results/metadata/run.json` | 版本、输入哈希、执行范围及数值容差 |
 | `results/metadata/education_summary.json` | 教育均值、相关系数、弹性及代入导数 |
 
-CSV 均位于 `results/tables/`。图 00—07 位于 `results/figures/`，分别提供 PNG 预览和文字可编辑的 SVG。底层数值来自已提交宏观观测和结果表，没有以生成式插画代替实证证据。
+CSV 均位于 `results/tables/`。图 00—08 位于 `results/figures/`，分别提供 PNG 预览和文字可编辑的 SVG。底层数值来自已提交宏观观测和结果表，没有以生成式插画代替实证证据。
 
 ## 图表解释
 
@@ -65,3 +65,5 @@ CSV 均位于 `results/tables/`。图 00—07 位于 `results/figures/`，分别
 七项 pytest 测试涵盖来源均值与回归复现、独立构造的 HAC 夹心协方差、三种异常输入、时间信息泄漏，以及已保存 AR 收敛与复现记录。`verify_repository.py` 还检查本地文档链接、中英文文件配对、输入指纹、图形配对、数值核验及保护路径排除。它是自动一致性证据，不是历史数据的独立验证或同行评审结论。
 
 本次实际执行状态保存在 `results/metadata/validation.json`。重新运行检查器会以当前检出内容的状态替换该记录。复现后的修改可在本仓库内使用 `git diff` 检查。
+
+`credit_partition.csv` 记录偏变异权重、斜率和贡献。`credit_predictions.csv` 每年两行，记录有无信用变量时的预测值及平方损失和绝对损失的降幅。图 08 使用这两张表。
