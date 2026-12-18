@@ -1,8 +1,10 @@
-# Financial depth, time trends and foreign direct investment in Singapore
+# How much of Singapore’s credit–FDI relationship survives a time trend?
 
-[简体中文](README.zh-CN.md)
+*Autoregressive errors, HAC inference and out-of-sample prediction, 1975–2020*
 
-Across 46 annual observations for Singapore (1975–2020), a 10 percentage point difference in private credit relative to GDP corresponds to **3.04 percentage points** more net FDI inflows relative to GDP, holding growth, trade openness and inflation constant. Adding a linear time trend reduces the estimated difference to **0.79 percentage points**.
+[简体中文](README.zh-CN.md) · [Full report](docs/en/report.md) · [Python analysis](src/inference_lab/models.py)
+
+Adding a linear time trend cuts the estimated association between credit depth and FDI by **74%**. Across 46 annual observations for Singapore (1975–2020), a 10 percentage point difference in private credit relative to GDP corresponds to **3.04 percentage points** more net FDI inflows relative to GDP, holding growth, trade openness and inflation constant. Adding a linear time trend reduces the estimated difference to **0.79 percentage points**.
 
 Trade openness is sensitive to how uncertainty is estimated. The coefficient stays at 0.0483, while the p-value ranges from 0.0371 with conventional standard errors to 0.1698 with HC3 and 0.0772 with HAC(2). GDP growth shows a positive association with FDI intensity under all three approaches.
 
