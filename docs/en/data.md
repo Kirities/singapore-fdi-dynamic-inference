@@ -4,7 +4,7 @@
 
 ## Singapore source observations
 
-The immediate source is the supplied 62-page PDF, *Basic Econometrics Assignment.pdf*. The repository retains its analytical content through transcribed observations, benchmark coefficients and page references. It does not redistribute the original PDF, personal identifiers, grading material or similarity-report pages. Its SHA-256 fingerprint is stored in [provenance.json](../../data/provenance.json).
+The 62-page source report provides annual observations and benchmark regression estimates. Its [provenance record](../../data/provenance.json) identifies the report by SHA-256 hash and lists the relevant pages.
 
 The public macro file is [singapore_1975_2020.csv](../../data/source/singapore_1975_2020.csv), transcribed from page 58. Each row is one calendar year and each numeric entry preserves the displayed precision. There are 46 complete consecutive years and no imputed observations. The source describes WDI as the upstream database, but a reproducible original retrieval date and upstream version are unavailable. The CSV is a frozen source-report snapshot, not a verified extract of the current WDI release.
 

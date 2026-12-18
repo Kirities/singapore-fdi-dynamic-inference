@@ -4,7 +4,7 @@
 
 ## 新加坡来源观测
 
-直接来源是所提供的 62 页 PDF：*Basic Econometrics Assignment.pdf*。项目通过转录观测、基准系数和页码保留其分析内容，不重新分发原始 PDF、个人标识、评分材料或查重页。原文件 SHA-256 指纹保存在 [provenance.json](../../data/provenance.json)。
+原报告共 62 页，提供年度观测和基准回归估计。[来源记录](../../data/provenance.json)列出原文件的 SHA-256 哈希值与相关页码。
 
 公开宏观文件 [singapore_1975_2020.csv](../../data/source/singapore_1975_2020.csv)转录自第 58 页。每行对应一个日历年，每个数值保留原展示精度，共有连续完整的 46 年，没有插补。原报告将 WDI 列为上游数据库，但没有可复现的原始获取日期或版本。因此，该 CSV 是原报告的冻结快照，不是经过核对的当前 WDI 版本提取。
 

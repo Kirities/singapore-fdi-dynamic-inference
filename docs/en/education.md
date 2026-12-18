@@ -4,7 +4,7 @@
 
 ## Research question and sample
 
-The companion analysis asks whether completed education is associated with prior achievement, local labour-market conditions and distance to a four-year college, and whether the distance association is sensitive to observed family characteristics. It preserves the second empirical setting in the supplied document without implying a shared causal model with Singapore FDI.
+How much does the association between college proximity and educational attainment change after accounting for family background? The regressions compare students with similar prior achievement and local labour market conditions.
 
 The public AER `CollegeDistance` extract has 4,739 observations. Selecting `region == "other"` yields the 3,796 non-West observations matching the supplied regressions. The source describes the High School and Beyond cohort observed in 1980 and followed in 1986. Education is a degree-based assignment of years rather than a continuously measured duration; distance is measured in tens of miles. The source description links the data to Rouse's research. This project reproduces the supplied regressions, not the instrumental-variable design in Rouse's original paper. [AER documentation, CollegeDistance](https://cran.r-project.org/web/packages/AER/AER.pdf); [Rouse, 1995](https://doi.org/10.1080/07350015.1995.10524596)
 

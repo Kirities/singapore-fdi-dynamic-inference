@@ -2,7 +2,7 @@
 
 [简体中文](../zh-CN/corrections.md) · [Research report](report.md)
 
-This register records changes with implications for interpretation. Page numbers refer to the supplied PDF, whose fingerprint is recorded separately. Observations and unfavourable results were retained.
+The table links changes in interpretation to the original regression tables. Page numbers refer to the report identified in the [source record](../../data/provenance.json).
 
 | Source location | Issue | Treatment in this project |
 |---|---|---|

@@ -1,20 +1,22 @@
-# Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI
+# Financial depth, time trends and foreign direct investment in Singapore
 
 [简体中文](../zh-CN/report.md) · [Repository overview](../../README.md)
 
 ## Abstract
 
-This study examines how measurement and model specification shape inference about foreign direct investment in Singapore. It reconstructs 46 annual observations for 1975–2020 from a supplied empirical report and reproduces its linear FDI/GDP and nominal log-FDI regressions. The analysis then compares conventional, HC3 and heteroskedasticity-and-autocorrelation-consistent inference; introduces deterministic trends and first differences; estimates autoregressive error models; and evaluates sensitivity to individual years, sample definitions and temporally ordered prediction. Baseline GDP growth is positively associated with FDI/GDP, with a coefficient of 0.689946 and HAC(2) p = 0.0032. The corresponding trade coefficient has conventional p = 0.0371 but HC3 p = 0.1698 and HAC(2) p = 0.0772. The nominal log-FDI coefficient on log private credit falls from 7.6898 to 1.9699 after adding a trend, while the ratio-model credit association becomes imprecise. AR(2) errors obtain the lowest AIC among the three dynamic specifications but retain evidence of longer-lag innovation dependence. A companion educational-attainment analysis reproduces nine further OLS coefficients and shows attenuation of the distance association after adding family and demographic controls. The evidence supports a specification-aware account of conditional association, with a clear distinction between replication, statistical robustness and causal identification.
+Across 46 annual observations for Singapore (1975–2020), a 10 percentage point difference in private credit relative to GDP corresponds to **3.04 percentage points** more net FDI inflows relative to GDP, holding growth, trade openness and inflation constant. Adding a linear time trend reduces the estimated difference to **0.79 percentage points**.
 
-## 1. Research question and analytical position
+Trade openness is sensitive to how uncertainty is estimated. The coefficient stays at 0.0483, while the p-value ranges from 0.0371 with conventional standard errors to 0.1698 with HC3 and 0.0772 with HAC(2). GDP growth shows a positive association with FDI intensity under all three approaches.
 
-The substantive question is whether GDP growth, trade openness, inflation and domestic financial depth provide stable information about Singapore's FDI inflows. A second, methodological question is whether agreement between two regression sign patterns is sufficient to establish robustness. The two questions are connected: economic interpretation depends on the outcome definition, the source of identifying variation and the treatment of dependence over time.
+## 1. Common trends and annual variation
+
+Credit and FDI can both rise as an economy develops. Including a linear time trend shifts the comparison toward years in which credit and FDI deviate from their respective long-run paths.
 
 FDI is a balance-of-payments measure encompassing investment relationships rather than a direct measure of newly installed productive capital. The World Bank indicator includes equity investment, reinvested earnings and other capital components. A ratio to GDP describes investment intensity; a current-dollar amount describes nominal scale. These are distinct outcomes, and neither alone measures the welfare consequences of capital inflows. [World Bank FDI metadata](https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BX.KLT.DINV.WD.GD.ZS)
 
 The eclectic framework motivates considering host-economy location characteristics, but an aggregate regression does not estimate the ownership, location and internalisation mechanisms separately. Dunning's framework therefore provides conceptual context rather than an identification strategy. Similarly, Walsh and Yu's sectoral analysis cautions against assuming that aggregate determinants operate identically across investment types; this study cannot recover those sectoral mechanisms from a single aggregate series. [Dunning, 1988](https://doi.org/10.1057/palgrave.jibs.8490372); [Walsh and Yu, 2010](https://doi.org/10.5089/9781455202218.001)
 
-The analytical contribution is a connected empirical audit: reconstruct the evidence, reproduce the estimates, isolate changes in uncertainty, and then examine the effect of changing the mean function and dependence structure. The study does not claim a new causal estimator or a structural model of multinational investment.
+The analysis first holds the regression equation fixed to compare confidence intervals across covariance estimators. It then examines how trends, first differences and autoregressive errors change the estimated credit association.
 
 ## 2. Data reconstruction and measurement
 
@@ -127,4 +129,4 @@ More informative future work would begin with an independently versioned macro d
 
 ## 9. Conclusion
 
-The supplied numerical evidence is reproducible at the reported precision. Its most defensible substantive conclusion is a positive growth–FDI association across several examined specifications, accompanied by substantial uncertainty about the stability and interpretation of openness and financial-depth effects. Trends, covariance estimators and dynamic errors materially alter the strength of the claims. The project therefore treats replication as the beginning of empirical assessment and preserves both favourable and unfavourable evidence in a single reproducible record.
+GDP growth remains positively associated with FDI intensity across several specifications. The choice of standard errors changes inference about trade openness, while the treatment of common trends changes the magnitude of the credit association. Across 20 expanding windows in 2001–2020, adding the trend reduced root mean squared error from 6.22 to 5.98 percentage points. Each prediction used realised economic conditions for the target year, so the comparison measures performance conditional on those inputs.
