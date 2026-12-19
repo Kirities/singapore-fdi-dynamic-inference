@@ -19,3 +19,9 @@
 ## 访问与核验边界
 
 来源核查于 2026 年 11 月 5 日进行，使用主要机构、出版社及软件记录。CRAN 手册、普林斯顿记录、IMF 出版页及相关软件文档可访问。部分出版社全文、DOI 端点和 IMF PDF 返回访问错误，相应位置使用书目记录、可检索的出版社摘要或机构记录，不声称已检查所有引用论文全文。原始 WDI 提取版本仍未知，实时元数据核查不能替代历史版本复现。
+
+## 2026 年 12 月 18—19 日复核
+
+五篇文献的 DOI 均与 Crossref 匹配。Dunning 的出版页用于核对研究框架。[IMF 原文首页](https://www.imf.org/external/pubs/ft/wp/2010/wp10187.pdf)将 Walsh 列在 Yu 之前，本文沿用该顺序，Crossref 顺序相反。Newey 与 West 的[期刊页码](https://ideas.repec.org/a/ecm/emetrp/v55y1987i3p703-08.html)为 703–708。Duan 与 Rouse 复核限于书目信息和方法或数据出处，未逐项复算原论文。AER 手册将 Rouse 卷号列为 12，按期刊 DOI 记录采用 13。手册追溯至 Stock 与 Watson（2007）[《Introduction to Econometrics》第 2 版](https://books.google.com/books/about/Introduction_to_Econometrics.html?id=jge4vwEACAAJ)配套数据，未直接核对教材原始文件。
+
+已读取六项 WDI 元数据、许可页面及四项 statsmodels 文档。ADF、KPSS、SARIMAX 稳定版网页显示 0.15.0，稳健协方差开发版会随时间变化。具体复算见[数据说明](data.md)。

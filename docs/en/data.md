@@ -39,3 +39,15 @@ The extract has 4,739 rows; `region == "other"` retains 3,796. Source names `ED`
 Upstream macro attribution: **The World Bank: World Development Indicators: indicator-specific providers as listed in WDI metadata.** The present CSV is adapted by transcribing and retaining rounded source-report values; its vintage remains unresolved. World Bank data generally use CC BY 4.0, subject to dataset-specific and third-party conditions. See the [data catalogue licensing page](https://datacatalog.worldbank.org/public-licenses) and each [indicator metadata record](references.md#data-and-software).
 
 External data and source documents are not covered by the repository's software MIT license. Citation and reuse must preserve original attribution and applicable source terms. The project is not endorsed by the World Bank, AER maintainers or original researchers.
+
+## Data checks on 18–19 December 2026
+
+Retained text and page images were available. The original PDF was unavailable for a fresh hash check. The coefficients, standard errors and p-values for all 19 OLS rows appear in the extracted text of pages 4, 6, 42 and 43. Images of pages 55–56 agree with the 24 AR parameter estimates and standard errors. The page 58 image confirms coverage, units and layout. The original WDI retrieval date remains unknown.
+
+All six World Bank bulk files carried an update date of 16 December 2026. Matching SGP by year and converting nominal FDI to USD millions yielded absolute differences below 0.005 for 255 of 276 values. The [21 exceptions](../../data/wdi_differences_2026-12-16.csv) cover growth, trade/GDP, credit/GDP and FDI/GDP in 2016–2020 plus FDI/GDP in 1989 (9.47499553 versus 9.48). The largest gap was 2016 trade/GDP, lower by 1.5011 percentage points. Inflation and nominal FDI matched throughout within tolerance. These discrepancies alone cannot distinguish historical revisions from processing in the report.
+
+Refitting the FDI/GDP equation over the same 46 years with all unrounded bulk values gave slopes of 0.683165, 0.047857, −0.627060 and 0.303466 for growth, trade, inflation and credit respectively. Corresponding two-sided t-test p-values with corrected HAC(2) covariance were 0.0036, 0.0809, 0.1708 and approximately 3.35 × 10⁻⁸. Signs and 5% decisions were unchanged. This check covers the primary equation only. The main analysis retains the report values.
+
+For each code above, save the ZIP from `https://api.worldbank.org/v2/en/indicator/{code}?downloadformat=csv` under the code alone. Run `python scripts/compare_wdi.py PATH_TO_FOLDER`. The endpoint changes over time, so exact reproduction requires the same release. The differences table derives from World Bank WDI and the indicator providers under the attribution terms above.
+
+The education check compared the mirror against `data/CollegeDistance.rda` in [CRAN AER 1.2-17](https://cran.r-project.org/src/contrib/AER_1.2-17.tar.gz). After decoding factor labels in original row order, all 66,346 entries across 4,739 rows and 14 variables matched, excluding row names. The mirror SHA-256 matched the provenance record and the non-West subset contained 3,796 students.

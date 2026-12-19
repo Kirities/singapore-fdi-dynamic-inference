@@ -19,3 +19,9 @@
 ## Access and verification limits
 
 Source checks were performed on 5 November 2026 using primary institutional, publisher and software records. The CRAN manual, Princeton record, IMF publication page and relevant software documentation were accessible. Some publisher full-text/DOI endpoints and the IMF PDF returned access errors; bibliographic records, indexed publisher abstracts and institutional records were used where full text was unavailable. The project does not claim that every cited full paper was inspected. The original WDI extraction vintage remains unknown, and a live metadata check is not a replacement for vintage replication.
+
+## Checks on 18–19 December 2026
+
+All five DOIs matched Crossref records. Dunning's publisher page establishes the conceptual scope. The [IMF title page](https://www.imf.org/external/pubs/ft/wp/2010/wp10187.pdf) places Walsh before Yu, which takes precedence over the reversed Crossref order. The [Newey and West journal entry](https://ideas.repec.org/a/ecm/emetrp/v55y1987i3p703-08.html) confirms pages 703–708. Checks for Duan and Rouse cover citation details and method or dataset provenance, without replicating either paper. The Rouse DOI record gives volume 13, correcting volume 12 in the AER manual. That manual traces the data to the online supplements for Stock and Watson (2007), [Introduction to Econometrics, 2nd ed.](https://books.google.com/books/about/Introduction_to_Econometrics.html?id=jge4vwEACAAJ). The textbook files were not independently compared.
+
+All six WDI metadata records, the licensing page and four statsmodels references were retrieved. Stable ADF, KPSS and SARIMAX pages displayed 0.15.0. The development covariance page changes over time. See the [data checks](data.md) for numerical comparisons.
