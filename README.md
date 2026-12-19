@@ -37,6 +37,28 @@ For a 10 percentage point credit difference, the HAC(2) 95% interval shifts from
 
 Across 20 expanding windows in 2001–2020, adding the trend reduced root mean squared error from 6.22 to 5.98 percentage points. Each prediction used realised economic conditions for the target year, so the comparison measures performance conditional on those inputs. [Prediction errors](results/tables/temporal_scores.csv)
 
+## Sources of the credit association
+
+The [credit decomposition](results/tables/credit_partition.csv) first removes the same controls from credit, FDI intensity and time. It splits remaining credit into the part aligned with time and the part perpendicular to it. The first accounts for 77.08% of the variation and has a much steeper association with investment. Together these features give it **94.04% of the baseline credit slope**. When time enters the regression directly, the remaining component receives full weight. That change in weighting explains why the coefficient falls by 74% even though the time component accounts for a larger proportion of the original slope.
+
+Removing individual years has a different effect. Across the [46 single-year deletions](results/tables/leave_one_year_out.csv), the baseline credit coefficient ranges from 0.2810 to 0.3287. Every deletion preserves most of the contrast between early and late years. A trend changes the comparison throughout the sample. The stability of the positive credit coefficient under deletion therefore coexists with substantial uncertainty about its magnitude at comparable points along the development path.
+
+## Persistence in nominal investment
+
+The second outcome measures net inflows in millions of current U.S. dollars and takes their logarithm. The original nominal regression leaves a sequence of highly persistent errors. Allowing two autoregressive lags gives the lowest AIC among the three error orders examined. Using the [estimated recursion](results/tables/ar_error_coefficients.csv), a unit innovation leaves about 0.625 units of the disturbance ten years later if no further innovations occur. The lag-ten innovation test still detects dependence, with a p-value of 0.0194.
+
+A different explanation for a run of similar errors is that the regression omits a gradual change in the mean. Adding a time trend to the original nominal equation reduces its residual sum of squares by about 76.7%. The Durbin–Watson statistic rises from 0.736 to 1.926. These results make the choice of mean function central to interpreting persistence. The [diagnostics](results/tables/diagnostics.csv) and [model comparisons](results/tables/ar_error_comparison.csv) show which outcome and error specification each test concerns.
+
+## Annual variation in prediction errors
+
+The [yearly predictions](results/tables/temporal_predictions.csv) reveal why a trend improves conditional RMSE. Measured as actual less predicted, the average error falls from 2.90 to 1.37 points. The dispersion of errors around their respective means rises from 5.50 to 5.82 points. The reduction in systematic underprediction outweighs this increase. The median absolute miss falls from 3.97 to 2.71 points, while the largest absolute miss increases from 11.50 to 14.66. A planner concerned about a severe shortfall in investment would have reason to consider both results.
+
+![Decomposition of credit variation and cumulative prediction gains](results/figures/08_credit_information.png)
+
+The separate [paired prediction exercise](results/tables/credit_predictions.csv) varies only whether credit enters a model already containing the previous investment ratio, time and macroeconomic controls. In 2008 the prior-year model predicted 19.18 points without credit and 20.87 with it. The observed value was 7.02. This single revision added 44.02 squared points of error, exceeding the net increase of 40.72 over the full evaluation. Credit improved eleven individual predictions. The size of the adverse revisions determined the overall ranking.
+
+The current-year comparison tells a different story about the same year. Adding credit lowered the 2008 prediction from 21.24 to 20.51, improving the error within that pair while leaving a large overestimate. Across all twenty years current credit changes RMSE only from 6.268 to 6.258. Both comparisons use a frozen historical dataset. A prospective forecast would also need the actual release dates and revisions of every input.
+
 ## Read the study
 
 | Document | English | 中文 |

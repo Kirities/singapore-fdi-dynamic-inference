@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verification_time_utc": "2026-12-19T10:09:13.108125+00:00",
+  "verification_time_utc": "2026-12-19T10:36:22.689339+00:00",
   "checks": {
-    "local_markdown_links": 132,
+    "local_markdown_links": 160,
     "paired_detailed_documents": 7,
     "figure_pairs": 9,
     "input_fingerprints": 3,
@@ -15,7 +15,7 @@
   "tests": {
     "executed": true,
     "exit_code": 0,
-    "output": ".........                                                                [100%]\n9 passed in 4.41s"
+    "output": ".........                                                                [100%]\n9 passed in 3.17s"
   },
   "failures": [],
   "scope": "Automated local consistency and numerical checks; not upstream data validation or peer review"

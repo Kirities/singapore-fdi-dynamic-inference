@@ -24,6 +24,20 @@ Financial depth may influence location choices through access to finance, while 
 
 The analysis first holds the regression equation fixed to compare confidence intervals across covariance estimators. It then examines how trends, first differences and autoregressive errors change the estimated credit association.
 
+### 1.1 Financial depth as a location characteristic
+
+Consider a multinational choosing between two locations for a production facility. Even when the parent finances the initial investment, a local supplier may need to borrow to finance inventories or an equipment upgrade before receiving its first payment. A deeper credit market could make the location attractive through this supplier channel. In that case the most informative credit measure would concern access by firms linked to prospective investors. A national ratio that also includes borrowers with no connection to those firms can rise while financing conditions for the relevant suppliers remain unchanged.
+
+The timing can run in the other direction. A supplier with a confirmed order may gain access to borrowing because the contract improves its expected cash flow. Banks may expand lending in anticipation of a project before the associated cross-border payment is recorded. Credit can then lead recorded FDI even when the investment decision initiated the sequence. Lagging the credit ratio helps specify the information available for prediction. It leaves the underlying ordering of contractual commitments, lending decisions and financial settlement unresolved.
+
+A third possibility is a gradual improvement in infrastructure or market access that increases the return to both lending and foreign investment. If this change proceeds smoothly, a linear trend can absorb part of the shared movement. The same trend can absorb part of a genuine financing channel that operates slowly as banks and suppliers develop relationships. Comparing estimates with and without time therefore reveals which variation supports the fitted association. Deciding which estimate is closer to the effect of a credit intervention would require evidence about the economic origin of that variation.
+
+### 1.2 Incremental information in credit
+
+These mechanisms yield different expectations for a predictive exercise. If the principal information in credit is the stage of long-run development, a time trend and the previous investment ratio may already convey much of it. If lenders obtain information about orders that have yet to appear in investment accounts, prior credit could improve prediction beyond these variables. If borrowing responds to current activity, contemporaneous credit may be useful for estimating a year already in progress while having little value at an earlier forecast origin. These possibilities motivate separate comparisons with previous and current macroeconomic inputs.
+
+The relevant benchmark depends on the intended use of the estimate. For a description of decades of expansion, the long movement is itself economically interesting. For a projection of next year's investment intensity, the question is whether observed credit adds information to a feasible alternative predictor. A coefficient can be precisely estimated in a historical levels regression and yet contribute little to the second task. The tests below hold the alternative predictor fixed within each comparison so that the incremental contribution has a clear interpretation.
+
 ## 2. Data reconstruction and measurement
 
 The macro sample contains every year from 1975 through 2020, inclusive. The underlying source attributes its observations to World Development Indicators (WDI), but no original download file or vintage identifier accompanies the PDF. The frozen CSV is consequently a transcription of its page-58 table. Six variables are preserved without interpolation, trimming or replacement: FDI/GDP, FDI in USD million, GDP growth, trade/GDP, CPI inflation and domestic private credit/GDP. Data definitions and indicator mappings appear in [the data note](data.md). The [WDI comparison](data.md) found 21 of 276 values outside rounding tolerance. Using the later release moved the HAC(2) p-value for trade from 0.0772 to 0.0809.
@@ -35,6 +49,18 @@ The mean FDI/GDP ratio is 14.3211%, mean trade/GDP is 347.9213%, mean GDP growth
 The nominal amount ranges from USD 230.69 million to USD 106,174.19 million. Its logarithm is taken after measuring the amount in millions. Converting to dollars adds a constant to the logged dependent variable and changes the intercept; it leaves slope estimates and residuals unchanged. Changing from nominal amounts to GDP-normalised intensity is substantively different and can change every slope.
 
 FDI, trade and credit all enter as ratios to GDP. A fall in GDP can raise all three ratios even with unchanged numerators. Distinguishing this mechanical covariance from financing effects requires independent variation in credit supply.
+
+### 2.1 Scale, intensity and the denominator
+
+An accounting example illustrates the size of the denominator effect. Suppose nominal GDP declines by 5% while the nominal numerators remain fixed. Every ratio rises by a factor of 1/0.95. At the sample means this produces increases of approximately 0.75 percentage points for FDI, 4.87 for private credit and 18.31 for trade. A positive relationship among the ratios can therefore emerge without a change in any of the three numerators. This is a scaling experiment using the [descriptive statistics](../../results/tables/descriptive_statistics.csv). The joint movement of the ratios in an actual downturn also depends on their numerators.
+
+Including real GDP growth as a control does not algebraically remove this channel. The ratios use a nominal denominator in levels, whereas real growth measures a change in production after price adjustment. Two years with similar real growth can have different nominal GDP levels and different price movements. For positive, consistently measured series, the change in log FDI intensity equals the change in log nominal inflows minus the change in log nominal GDP. The subtraction removes a component that remains in the nominal outcome. This identity helps explain why the residual dynamics of the two regressions deserve separate attention.
+
+The scale of variation also matters for interpreting the magnitude of a conditional slope. Private credit ranges from 56.01% to 129.19% of GDP, with an interquartile span of about 24.53 points. A ten-point comparison is modest relative to the full historical range. The independent variation available at similar dates and values of the controls is considerably smaller. Applying the same ten-point contrast after trend adjustment is useful for comparison, but its precision depends on the spread remaining after the other variables have been removed.
+
+### 2.2 Data revisions and the historical question
+
+Recovering the printed estimates and evaluating a predictor in real time require different data. The first task depends on preserving the figures available to the original calculation, including their published precision. The second requires the series a forecaster could have observed at each date. A later release can revise both an outcome used for scoring and earlier observations used to fit the rule. Replacing a single revised observation early in the estimation period can affect every subsequent expanding-window prediction. The comparison of two data versions quantifies one source of measurement sensitivity while leaving the sequence of first releases unknown.
 
 ## 3. Empirical design
 
@@ -75,6 +101,16 @@ The trade result illustrates the difference between estimation and inference. Th
 
 The nominal log and ratio models explain 85.60% and 64.50% of variation in their respective outcomes. Because the response scales differ, Section 7 evaluates competing predictions on a common FDI/GDP scale.
 
+### 4.1 Individual years and coefficient uncertainty
+
+After removing the other regressors from trade, denote its residual by z and the fitted equation's residual by u. The contribution of a year to the score for the trade slope is proportional to the product zu. A large departure of trade from its usual conditional value is especially informative when the corresponding investment observation also lies far from the fitted line. Conventional uncertainty uses a common residual variance. HC3 instead weights each squared residual by the inverse square of one minus that observation's leverage, before forming the covariance matrix. A high-leverage year can fit itself unusually well, and the adjustment compensates for the resulting small residual.
+
+For trade the standard error rises from 0.02243 to 0.03459 under HC3, an increase of about 54%. Expressed for a ten-point difference in openness, the conventional interval runs from approximately 0.03 to 0.94 points of FDI intensity. The HC3 interval runs from about −0.22 to 1.18. The range of positive responses consistent with the sample broadens even as negative responses enter the interval. A threshold decision based only on whether zero lies inside would discard much of this information.
+
+HAC adds weighted cross-products of scores from different years. With the Bartlett rule and two lags the weights on the first and second lag are two thirds and one third. If adjacent score contributions have opposite signs, adding their cross-products can reduce the variance estimate. Increasing the lag truncation also changes the weights on terms already present. The decline in the reported trade p-value as this bandwidth increases is consequently compatible with the construction of the estimator. Choosing the longest bandwidth simply because it places the estimate nearest a rejection threshold would select on the outcome of the comparison.
+
+The [diagnostic results](../../results/tables/diagnostics.csv) give a Breusch–Pagan p-value of 0.534 and a White p-value of 0.832 for the ratio model. Both tests examine restrictions on the pattern of squared residuals. Neither directly measures the effect of deleting an influential year on a particular slope. The trade example shows why it is useful to examine both residual tests and the sampling uncertainty of the actual coefficient of interest. With 41 residual degrees of freedom, elaborate auxiliary regressions also have little information per fitted term.
+
 ## 5. Time trends and financial-depth interpretation
 
 The financial-depth result is strongly sensitive to the source of variation. In the nominal model, adding a linear trend reduces the log-credit coefficient from 7.6898 to 1.9699. The latter retains a HAC(2) 95% interval of [0.5975, 3.3422], but its magnitude is much smaller. In the ratio model, the credit coefficient declines from 0.3036 to 0.0790 and its interval becomes [−0.0923, 0.2502], with p = 0.3570.
@@ -86,6 +122,20 @@ The price of removing common expansion is a loss of independent credit variation
 Stationarity screens reinforce the need for a qualified interpretation. For FDI/GDP, intercept-only ADF has p = 0.5242 and KPSS rejects level stationarity at its lower tabulation boundary. With a trend, ADF has p < 0.0001 while KPSS does not reject trend stationarity at the upper boundary. Log credit shows a similar dependence on the deterministic specification. For nominal log FDI, the trend ADF rejects a unit root but trend KPSS also rejects stationarity (p = 0.0237). These mixed results are inconsistent with assigning one integration order mechanically to every series. [ADF documentation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html); [KPSS documentation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html)
 
 The differenced ratio specification preserves a positive growth-change coefficient of 0.7444 (HAC(2) p = 0.0005), but its own diagnostics reveal problems: BG(2) p = 0.0008, White LM p = 0.0266 and Durbin–Watson approximately 3.0043. Differencing may introduce substantial negative dependence or otherwise expose an inadequate short-run mean function. This extension is therefore reported as a sensitivity result, not promoted as a fully validated replacement.
+
+### 5.1 The size of a finite credit contrast
+
+The nominal regression provides an instructive scale comparison. Consider a proportional increase of 5% in credit depth, such as a movement from 100% to 105% of GDP. Holding the other inputs fixed, the ratio of the exponentiated fitted log amounts is 1.05 raised to the estimated elasticity. The level of this fitted scale rises by about 45.53% under the original nominal equation and by 10.09% when linear time is added. The corresponding AR(2) estimate discussed below implies 11.20%. These calculations describe fitted log locations on the original scale. Predicting arithmetic mean dollars also requires a retransformation adjustment that can vary with the conditioning information.
+
+For a starting credit ratio of 60% of GDP, the same proportional change amounts to three percentage points. The baseline ratio equation would associate it with about 0.91 points of FDI intensity. At a starting ratio of 100%, the change of five points corresponds to about 1.52 points of intensity. The log specification holds the proportional response constant across these starting positions, while the linear ratio specification holds the response per point constant. The two exercises also use different dependent variables. Attributing all differences between their results to applying a logarithm would ignore the change in denominator.
+
+### 5.2 Removing a trend and taking first differences
+
+The [model fit table](../../results/tables/model_fit.csv) shows that adding time reduces the residual sum of squares from 844.57 to 685.53 for FDI intensity and from 20.57 to 4.79 for nominal log inflows. Relative to the unexplained variation in each starting equation, these reductions are about 18.8% and 76.7%. The nominal specification leaves much more of its residual variation aligned with time. Its Durbin–Watson statistic moves from 0.736 to 1.926 after trend adjustment, and the BG test at two lags gives a p-value of 0.971. The persistence detected in the original equation is therefore sensitive to how the long movement in the conditional mean is represented.
+
+Differencing imposes a different restriction. If an otherwise independent disturbance enters the equation in levels, the error in the first difference contains this year's disturbance minus last year's. The preceding difference contains last year's disturbance with the opposite sign. With constant variance and independence, adjacent differences then have covariance equal to minus the original variance and each difference has twice that variance. The resulting correlation is −0.5, consistent in magnitude with a Durbin–Watson statistic near three. This calculation supplies a possible mechanism for the observed diagnostic. It cannot establish that the original disturbance was independent.
+
+A change in real growth in the differenced regression is an acceleration or deceleration of activity. Two years with equally strong growth generate a zero value of this regressor in the second year. The dependent variable similarly measures the change in investment intensity. Thus the coefficient of 0.7444 connects changes in growth to changes in the investment ratio. Its proximity to the baseline growth coefficient does not establish a common response to the same economic movement.
 
 ## 6. Residual dependence and autoregressive errors
 
@@ -104,6 +154,20 @@ All three optimisations converge. AR(2) achieves the smallest AIC within this ca
 Under AR(2) errors the log-credit coefficient falls to 2.1767 with a standard error of 1.5035. Modelling persistence changes both the estimated elasticity and its precision.
 
 The smallest AR root is very close to the unit circle, and the estimated AR coefficients sum to about 0.9837. The process is constrained stationary but highly persistent. Moreover, the lag-10 innovation test still rejects at 5% after the AR-order degrees-of-freedom adjustment. An AR(2) model can be preferable within a restricted likelihood comparison and still remain inadequate at longer horizons. Failure to reject at one lag is not proof that all serial correlation has been eliminated. [State-space regression with ARMA errors](https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html)
+
+### 6.1 The persistence implied by the estimated recursion
+
+The [estimated AR coefficients](../../results/tables/ar_error_coefficients.csv) make the implications of the nearly unit root concrete. Starting with a unit innovation to the log-equation disturbance and zero earlier disturbances, let h(j) denote its remaining contribution after j years with all later innovations set to zero. The recursion begins at h(0) = 1 and h(1) = 0.5677. Each later value equals 0.5677 times the previous value plus 0.4159 times the value two years earlier. Using the unrounded coefficients gives approximately 0.738 at year two, 0.658 at year five and 0.625 at year ten.
+
+The rebound between the first and second years occurs because the initial innovation enters directly through the second lag as well as indirectly through the first. Treating the first coefficient as a one-year geometric decay rate would severely understate persistence. Even after a decade the fitted recursion retains more than three fifths of the initial disturbance. This is a property of the estimated residual process conditional on its parameters. It says nothing by itself about how an intervention in credit supply would propagate through the economy.
+
+The recursion also explains why allowing for serial dependence changes the credit estimate. Away from the initial conditions, filtering the regression by the AR polynomial replaces each variable by its current value less weighted lagged values. A constant then retains only one minus the sum of the two coefficients, approximately 0.0163 of its original level. A slowly moving regressor likewise loses much of its low-frequency variation. The likelihood includes the initial observations through the stationary state distribution, so this interior transformation explains the weighting without reproducing the entire estimation algorithm.
+
+### 6.2 Comparing two explanations for persistent residuals
+
+An omitted trend creates a sequence of similar errors because consecutive dates are close together. An autoregressive disturbance creates similar errors because shocks persist. In a short sample the two mechanisms can generate visually similar paths. The former predicts continuation of a deterministic direction, while the stationary error process eventually returns toward its conditional mean if no new shocks arrive. Their long-horizon implications can diverge substantially even when their credit slopes are similar.
+
+The improvement in residual diagnostics after adding time and the slow decay implied by AR(2) make this distinction consequential. The reported AIC ranking compares three error orders for one fixed mean specification. It does not decide whether a trend belongs in that mean. An informative extension would estimate trend and persistence jointly, hold initialization and likelihood conventions constant, and compare multi-year predictions from the same forecast origins. Overlapping forecast horizons would share subsequent shocks, requiring an uncertainty calculation that respects that overlap.
 
 ## 7. Sample sensitivity and conditional temporal evaluation
 
@@ -124,6 +188,10 @@ Temporal evaluation begins with 26 training years, 1975–2000, then predicts ea
 The trend model yields the lowest RMSE and MAE among the five rules, measured in FDI/GDP percentage points. With only 20 dependent errors, the ranking may be sensitive to individual years.
 
 ![RMSE and MAE for the five temporally ordered conditional prediction rules](../../results/figures/06_temporal_validation.png)
+
+The [single-year deletions](../../results/tables/leave_one_year_out.csv) put the sensitivity to historical coverage in perspective. The credit slope ranges from 0.2810 when 2017 is omitted to 0.3287 when 1975 is omitted. Even the smallest estimate is well above the full-sample trend-adjusted slope of 0.0790. Deleting any single year leaves most of the long contrast between early and late observations intact. Adding time changes the comparison across all years simultaneously. This distinction helps explain why an association that survives every individual deletion can weaken markedly under trend adjustment.
+
+For trade the corresponding range is 0.0263 without 2006 to 0.0625 without 2008. Omitting 2008 also produces the smallest growth coefficient, 0.5341. The same observation therefore pulls the fitted growth and trade slopes in different directions. Its influence depends on where it lies relative to all the controls. A general rule that removes a year whenever its investment outcome is unusual would ignore these differences across regressors.
 
 ### 7.1 Trend and residual components of private credit
 
@@ -152,6 +220,20 @@ The near tie in current-input RMSE and the concentration of lagged losses weaken
 
 Splitting the 20 prediction years into two equal windows reveals why the full-period average is difficult to generalise. With prior-year inputs, adding credit increases the sum of squared errors by 41.35 squared percentage points in 2001–2010 and reduces it by 0.63 in 2011–2020. With current-year inputs the direction reverses, with a reduction of 13.53 followed by an increase of 11.22. These sums use the original expanding-window predictions. The split changes only how the errors are grouped. [Underlying estimates](../../results/tables/credit_predictions.csv)
 
+### 7.4 Direction and dispersion of prediction errors
+
+Define the error as actual intensity less the prediction. The mean squared error equals the square of the mean error plus the average squared deviation of the errors around their mean, with both averages taken over the same twenty observations. This decomposition separates a persistent tendency to undershoot from variation around that tendency. Calculations from the [yearly predictions](../../results/tables/temporal_predictions.csv) give a mean error of 2.902 points for the ratio regression and 1.370 for the trend regression. The standard deviation using a divisor of twenty increases from 5.501 to 5.824 points. Adding time improves overall squared loss because the decline in squared mean error outweighs the increase in dispersion.
+
+The two simple benchmarks illustrate the importance of both components. The expanding historical mean underpredicts in eighteen years and has a mean error of 8.029 points. The previous observation has a much smaller mean error of 0.329, yet its dispersion is 7.741 points. Successive differences in the outcome telescope, so the average signed error of that rule depends only on the first and last observations. Its small value can coexist with very large intermediate misses, including a decline of 19.14 points in 2008.
+
+The median absolute error falls from 3.97 to 2.71 points when the trend enters the ratio model. Its largest absolute miss rises from 11.50 points in 2017 to 14.66 in 2008. The trend specification underpredicts in sixteen years despite its relatively small positive mean error. Large overpredictions in 2008 and 2002 offset many of the smaller positive errors. For an application where large shortfalls in actual investment are especially costly, reporting this tail alongside the typical absolute miss would give a fuller basis for choosing a rule.
+
+### 7.5 Prediction revisions and loss rankings
+
+Let e be the error of the restricted prediction and d the revision made by adding credit. The reduction in squared loss is e squared minus the square of e − d, or 2ed − d². A revision in the wrong direction always increases loss. A correction in the right direction can also worsen performance if it exceeds twice the original absolute error. A moderate revision during a year with a large initial miss receives considerable weight through the product term.
+
+In 2008 the lagged model begins with an error of about −12.16 points and raises its prediction by 1.69 points after adding credit. The current-input comparison instead starts with an error of −14.22 and lowers its prediction by about 0.73. This improves squared loss by 20.11 squared points within that pair while leaving a large overprediction. The current-input version also loses 38.82 and 46.67 squared points in 2006 and 2007 respectively. The near tie in its full-period RMSE conceals substantial revisions in both directions. An average near zero can describe offsetting gains and losses even when individual predictions change materially.
+
 ## 8. Companion evidence and limits of interpretation
 
 The [education companion](education.md) uses the 3,796 non-West observations matching the source sample. The baseline distance coefficient is −0.054621 years of education per additional ten miles. Adding family, demographic and tuition controls attenuates it to −0.032586; its HC3 95% interval remains negative. A centred quadratic score term changes the distance estimate little and is itself imprecise. The companion demonstrates specification sensitivity without implying that the FDI and education datasets measure one shared structural mechanism.
@@ -159,6 +241,16 @@ The [education companion](education.md) uses the 3,796 non-West observations mat
 The strongest remaining limitations concern identification and measurement. Contemporaneous growth, financial development and investment can be jointly determined. Omitted institutional, sectoral, exchange-rate and global-cycle variables may affect the estimates. The nominal outcome mixes economic scale with price and valuation changes. Common denominators may create co-movement in ratio regressions. Small annual samples constrain time-series testing and flexible dynamic modelling. Education observations may share unobserved school or geographic shocks that HC3 alone cannot address.
 
 A prospective test would freeze each annual data vintage, specify the forecast origin before release and record which covariates were available. Sector-level inflows would help distinguish composition shifts from changes within industries.
+
+### 8.1 A prospective test of the financing mechanism
+
+An industry panel could start with the distinction between changes within an industry and changes in its weight. Suppose that nominal inflows and value added can be assigned consistently to industries and that the industry denominators sum to the chosen aggregate denominator. Aggregate investment intensity is then a weighted average of industry intensities with value-added shares as weights. Averaging the endpoint weights and multiplying by changes in industry intensity isolates the within-industry contribution. Multiplying changes in weights by average industry intensities gives the complementary composition term. The identity would reveal whether aggregate investment intensity rose chiefly because industries with high foreign investment gained economic weight.
+
+The supplier mechanism suggests a further comparison within industries. Before a change in financing conditions, measure which producers depended most on local suppliers and which suppliers financed working capital with bank loans. A credit supply change affecting their lenders could then be related to subsequent order fulfilment, delivery delays and investment commitments. The key identifying assumption would be that the change in lender capacity did not simply reflect a deterioration in expected demand for those same suppliers. Lending relationships fixed before the event, records of pending orders and comparisons across customers of the same supplier would help investigate this possibility.
+
+A separate prospective evaluation could define an annual decision date and archive two predictions at that date. Both would use the same most recently published investment observation, macroeconomic controls and training span. One would add the latest credit release, recording its age in months. Scoring first against initial investment reports and then against revised values would separate practical performance at release from performance against the eventual historical series. If the model ranking changed, the revision of each target could be compared with the prediction difference to determine which years accounted for the reversal.
+
+Such a design would also permit an explicit choice of loss before seeing the outcomes. A forecaster allocating resources on the assumption that projected inflows will materialize may face larger costs from overprediction than from underprediction. Reporting separate average losses for positive and negative errors, together with the frequency of each, would expose that asymmetry. The 2008 result is a reason to state the cost of a large miss in advance and retain all years in the evaluation.
 
 ## 9. Conclusion
 
