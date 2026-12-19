@@ -1,6 +1,10 @@
-# Financial depth, time trends and foreign direct investment in Singapore
+# Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI
+
+*Financial depth, trend sensitivity and out-of-sample prediction, 1975–2020*
 
 [简体中文](../zh-CN/report.md) · [Repository overview](../../README.md)
+
+**Keywords**  Foreign direct investment · Serial correlation · HAC inference
 
 ## Abstract
 
@@ -121,13 +125,13 @@ The trend model yields the lowest RMSE and MAE among the five rules, measured in
 
 ![RMSE and MAE for the five temporally ordered conditional prediction rules](../../results/figures/06_temporal_validation.png)
 
-### 7.1 Which component of credit carries the association?
+### 7.1 Trend and residual components of private credit
 
 The [partial regression decomposition](../../results/tables/credit_partition.csv) first removes growth, openness, inflation and an intercept from credit, FDI intensity and calendar time. Projecting residual credit on residual time partitions the available variation into two orthogonal components. The time projection carries 77.08% of the variation and a slope of 0.3704. The remainder carries 22.92% with a slope of 0.0790. Weighting each slope by its share of variation yields 2.855 and 0.181 FDI/GDP points per ten credit points, respectively.
 
 This distinction resolves an apparent discrepancy. The time projection contributes 94.04% of the baseline slope, yet adding a trend reduces the slope by only 74%. The adjusted regression gives the residual component full weight. Its independent variation is limited, consistent with the wider interval in Section 5. Both components describe covariance within this sample. A trend can also absorb gradual economic mechanisms that would be relevant to a structural question.
 
-### 7.2 Does credit add predictive information?
+### 7.2 Incremental predictive content of credit
 
 The five preceding rules compare complete specifications. To isolate credit, a second comparison always includes an intercept, linear time, previous FDI intensity, growth, trade and inflation. Within each pair only credit is added. The lagged comparison uses prior-year macro inputs. The conditional comparison uses current inputs, retaining lagged FDI. Both start with 25 complete training rows after constructing lags.
 
@@ -143,6 +147,10 @@ The five preceding rules compare complete specifications. To isolate credit, a s
 Credit reduces absolute error in 11 of 20 years under each timing convention. Yet in 2008 the lagged model predicts 19.18 without credit and 20.87 with credit, against 7.02 observed. That single year's incremental squared loss of 44.02 exceeds the full-period deterioration of 40.72. The remaining 19 errors together favour credit by 3.30 squared points. This arithmetic holds fitted paths fixed and retains 2008 in subsequent training samples. The [annual record](../../results/tables/credit_predictions.csv) shows why counting wins alone obscures the severity of misses.
 
 The near tie in current-input RMSE and the concentration of lagged losses weaken the case for a stable incremental signal. Even lagged inputs come from the final transcription, so publication delays and historical revisions remain outside this experiment.
+
+### 7.3 Prediction losses across evaluation periods
+
+Splitting the 20 prediction years into two equal windows reveals why the full-period average is difficult to generalise. With prior-year inputs, adding credit increases the sum of squared errors by 41.35 squared percentage points in 2001–2010 and reduces it by 0.63 in 2011–2020. With current-year inputs the direction reverses, with a reduction of 13.53 followed by an increase of 11.22. These sums use the original expanding-window predictions. The split changes only how the errors are grouped. [Underlying estimates](../../results/tables/credit_predictions.csv)
 
 ## 8. Companion evidence and limits of interpretation
 

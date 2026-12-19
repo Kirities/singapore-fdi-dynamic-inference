@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="304" viewBox="0 0 1160 304" role="img" aria-labelledby="label">
+<title id="label">FDI prediction error by model</title>
+<rect width="1160" height="304" fill="#102638"/>
+<path d="M456 32V272" stroke="#446077"/>
+<rect x="38" y="40" width="24" height="5" fill="#93cbff"/>
+<text x="75" y="49" fill="#93cbff" font-size="18" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">APPLIED ECONOMETRICS</text>
+<text x="36" y="137" fill="#f6f9fb" font-size="64" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">5.98 pp</text>
+<text x="39" y="175" fill="#f6f9fb" font-size="21" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">RMSE with a linear time trend</text>
+<text x="39" y="231" fill="#c0d0dc" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Singapore  /  Expanding window</text>
+<text x="39" y="259" fill="#c0d0dc" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">2001–2020 evaluation</text>
+<text x="493" y="49" fill="#f6f9fb" font-size="23" font-family="Arial, sans-serif" font-weight="700" text-anchor="start">FDI prediction error by model</text>
+<text x="493" y="79" fill="#c0d0dc" font-size="18" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Conditional RMSE in FDI / GDP (percentage points)</text>
+<path d="M705.0 99V278" stroke="#8196a8"/>
+<text x="493" y="122.9" fill="#f6f9fb" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Historical mean</text>
+<rect x="705.00" y="110.90" width="318.00" height="12" fill="#93cbff"/>
+<text x="1118" y="122.9" fill="#93cbff" font-size="19" font-family="Arial, sans-serif" font-weight="700" text-anchor="end">9.77</text>
+<text x="493" y="158.7" fill="#f6f9fb" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Prior year</text>
+<rect x="705.00" y="146.70" width="252.09" height="12" fill="#93cbff"/>
+<text x="1118" y="158.7" fill="#93cbff" font-size="19" font-family="Arial, sans-serif" font-weight="700" text-anchor="end">7.75</text>
+<text x="493" y="194.5" fill="#f6f9fb" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Levels</text>
+<rect x="705.00" y="182.50" width="202.36" height="12" fill="#93cbff"/>
+<text x="1118" y="194.5" fill="#93cbff" font-size="19" font-family="Arial, sans-serif" font-weight="700" text-anchor="end">6.22</text>
+<text x="493" y="230.3" fill="#f6f9fb" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Log model</text>
+<rect x="705.00" y="218.30" width="205.64" height="12" fill="#93cbff"/>
+<text x="1118" y="230.3" fill="#93cbff" font-size="19" font-family="Arial, sans-serif" font-weight="700" text-anchor="end">6.32</text>
+<text x="493" y="266.1" fill="#f6f9fb" font-size="19" font-family="Arial, sans-serif" font-weight="400" text-anchor="start">Linear trend</text>
+<rect x="705.00" y="254.10" width="194.68" height="12" fill="#93cbff"/>
+<text x="1118" y="266.1" fill="#93cbff" font-size="19" font-family="Arial, sans-serif" font-weight="700" text-anchor="end">5.98</text>
+</svg>

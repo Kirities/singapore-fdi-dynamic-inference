@@ -1,8 +1,16 @@
-# How much of Singapore’s credit–FDI relationship survives a time trend?
+# Autoregressive Error Modeling and HAC-Robust Inference for Singapore FDI
 
-*Autoregressive errors, HAC inference and out-of-sample prediction, 1975–2020*
+*Financial depth, trend sensitivity and out-of-sample prediction, 1975–2020*
 
 [简体中文](README.zh-CN.md) · [Full report](docs/en/report.md) · [Python analysis](src/inference_lab/models.py)
+
+Credit and foreign investment both expanded over much of Singapore’s development. A regression in levels can therefore combine a shared trend with shorter-run movements. Using 46 annual observations, this study separates those components, compares alternative error models and tests the information that lagged credit adds to predictions.
+
+![Conditional prediction RMSE for five specifications, 2001–2020](overview.svg)
+
+[Figure data](results/tables/temporal_scores.csv) · [Figure code](tools/render_overview.py)
+
+## Credit, trend and inference
 
 Adding a linear time trend cuts the estimated association between credit depth and FDI by **74%**. Across 46 annual observations for Singapore (1975–2020), a 10 percentage point difference in private credit relative to GDP corresponds to **3.04 percentage points** more net FDI inflows relative to GDP, holding growth, trade openness and inflation constant. Adding a linear time trend reduces the estimated difference to **0.79 percentage points**.
 
@@ -69,3 +77,5 @@ The education downloader retrieves a documented public mirror of AER's `CollegeD
 The [source record](data/provenance.json) identifies the original tables and file hash. Annual observations retain the two-decimal precision of those tables. The original WDI vintage is unknown. The companion education study uses 3,796 observations outside the western United States and lacks school and geographic identifiers for clustered inference.
 
 Software is available under the [MIT license](LICENSE). External data retain their source terms; see [data provenance](docs/en/data.md). Research text and source documents are not relicensed by the software license.
+
+To refresh the overview chart after rebuilding the tables, run `python tools/render_overview.py`.

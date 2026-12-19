@@ -1,8 +1,8 @@
 {
   "status": "passed",
-  "verification_time_utc": "2026-12-19T06:39:57.135032+00:00",
+  "verification_time_utc": "2026-12-19T10:09:13.108125+00:00",
   "checks": {
-    "local_markdown_links": 124,
+    "local_markdown_links": 132,
     "paired_detailed_documents": 7,
     "figure_pairs": 9,
     "input_fingerprints": 3,
@@ -10,12 +10,12 @@
     "ar_replication_audit.csv": 24,
     "credit_evaluations": 40,
     "bilingual_key_numbers": 10,
-    "tracked_files": 74
+    "tracked_files": 76
   },
   "tests": {
     "executed": true,
     "exit_code": 0,
-    "output": ".........                                                                [100%]\n9 passed in 2.69s"
+    "output": ".........                                                                [100%]\n9 passed in 4.41s"
   },
   "failures": [],
   "scope": "Automated local consistency and numerical checks; not upstream data validation or peer review"
